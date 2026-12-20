@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#b5121b" />
+<title>KIC - Knowledge Imparting Classes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbf6f3;--surface:#ffffff;--surface2:#fdf8f5;--text:#1c1a2e;--muted:#6f6670;--border:#eddfd8;
+  --primary:#b5121b;--primary2:#e11d2e;--primary-soft:#fdecee;--gold:#c9a24b;--gold-soft:#fbf3dd;--navy:#1e2a4a;
+  --ok:#15803d;--ok-soft:#ecfdf3;--danger:#b91c1c;--danger-soft:#fef2f2;--warn:#b45309;--warn-soft:#fffbeb;--live:#e11d2e;
+  --shadow:0 1px 2px rgba(60,20,20,.05),0 10px 30px rgba(120,20,30,.08);--r:18px;
+  --serif:'Playfair Display',Georgia,'Times New Roman',serif;--sans:'Poppins','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;
+}
+body.dark{
+  --bg:#0c0708;--surface:#181011;--surface2:#120b0c;--text:#f8efe9;--muted:#b6a59d;--border:#3a2427;
+  --primary:#ef4455;--primary2:#ff6b78;--primary-soft:#2b1216;--gold:#e3bb62;--gold-soft:#2a2210;--navy:#8fa3d8;
+  --ok:#4ade80;--ok-soft:#0d2616;--danger:#f87171;--danger-soft:#3a1212;--warn:#fbbf24;--warn-soft:#33260a;
+  --shadow:0 12px 32px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);min-height:100vh;line-height:1.5;transition:background .25s,color .25s}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--primary)}
+h1,h2,h3{font-family:var(--serif)}
+
+/* ---------- logo ---------- */
+.logo{display:inline-grid;place-items:center;width:var(--s,46px);height:var(--s,46px);border-radius:50%;background:#fff;border:2px solid var(--gold);overflow:hidden;flex:none;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.logo img{width:100%;height:100%;object-fit:cover}
+.logo .fb{display:none;width:100%;height:100%;place-items:center;font-family:var(--serif);font-weight:900;color:#b5121b;font-size:calc(var(--s,46px)*.34);letter-spacing:1px;background:radial-gradient(circle,#fff,#fbe9c8)}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1.5px solid transparent;border-radius:13px;padding:11px 18px;font-weight:600;font-size:14px;background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;transition:.18s;text-decoration:none;box-shadow:0 6px 16px color-mix(in srgb,var(--primary) 28%,transparent)}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.07)}
+.btn:disabled{opacity:.6;cursor:wait;transform:none}
+.btn.ghost{background:var(--surface);color:var(--text);border-color:var(--border);box-shadow:none}
+.btn.ok{background:var(--ok);box-shadow:none;color:#fff}
+body.dark .btn.ok{color:#05250f}
+.btn.danger{background:var(--danger-soft);color:var(--danger);border-color:var(--danger);box-shadow:none}
+.btn.gold{background:linear-gradient(135deg,#b98a2c,#e3bb62);color:#2a1d00;box-shadow:none}
+.btn.navy{background:var(--navy);color:#fff;box-shadow:none}
+body.dark .btn.navy{color:#0b1226}
+.btn.live{background:linear-gradient(135deg,#c1121f,#ff3b47)}
+.btn.sm{padding:7px 13px;font-size:12.5px;border-radius:10px}
+.btn.big{padding:16px 22px;font-size:17px;border-radius:16px;width:100%}
+.btn.block{width:100%}
+
+/* ---------- inputs ---------- */
+.field{display:block;margin-bottom:13px}
+.field>span{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:5px}
+input,select,textarea{width:100%;padding:11px 13px;border:1.5px solid var(--border);border-radius:12px;background:var(--surface2);outline:none;font-size:14.5px}
+input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 16%,transparent)}
+textarea{min-height:90px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* ---------- auth ---------- */
+.auth{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr}
+.auth-hero{position:relative;background:radial-gradient(circle at 20% 15%,#d7192a,transparent 55%),linear-gradient(150deg,#7a0a12,#b5121b 60%,#8f0d14);color:#fff;padding:56px;display:flex;flex-direction:column;justify-content:center;gap:20px;overflow:hidden}
+.auth-hero::after{content:"";position:absolute;right:-120px;bottom:-120px;width:380px;height:380px;border-radius:50%;border:2px solid rgba(227,187,98,.35);box-shadow:0 0 0 40px rgba(227,187,98,.07),0 0 0 80px rgba(227,187,98,.04)}
+.auth-hero h1{font-size:46px;line-height:1.1;font-weight:900}
+.auth-hero .gold{color:#f1cf7e}
+.auth-hero p{font-size:17px;opacity:.92;max-width:470px}
+.auth-hero ul{list-style:none;display:grid;gap:10px;font-size:15.5px}
+.auth-side{display:flex;align-items:center;justify-content:center;padding:26px}
+.auth-card{width:100%;max-width:430px;background:var(--surface);padding:28px;border-radius:24px;box-shadow:var(--shadow);border:1px solid var(--border);border-top:4px solid var(--primary)}
+.auth-card .lg{display:flex;justify-content:center;margin-bottom:10px}
+.auth-card h2{font-size:24px;margin-bottom:2px;text-align:center}
+.auth-card .sub{color:var(--muted);font-size:13.5px;margin-bottom:16px;text-align:center}
+.seg{display:flex;gap:6px;background:var(--surface2);padding:5px;border-radius:13px;border:1px solid var(--border);margin-bottom:16px}
+.seg button{flex:1;border:none;background:transparent;padding:9px;border-radius:10px;font-weight:600;font-size:13.5px;color:var(--muted)}
+.seg button.active{background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff}
+.msg{min-height:20px;margin-top:10px;font-size:13px;font-weight:600;color:var(--danger);text-align:center}
+.msg.ok{color:var(--ok)}
+.linkbtn{background:none;border:none;color:var(--primary);font-weight:600;font-size:13px;margin-top:10px;width:100%}
+
+/* ---------- shell ---------- */
+.app{display:grid;grid-template-columns:268px 1fr;min-height:100vh}
+.side{position:sticky;top:0;height:100vh;background:var(--surface);border-right:1px solid var(--border);padding:22px 16px;display:flex;flex-direction:column;gap:6px}
+.brand{display:flex;align-items:center;gap:11px;padding:0 6px 16px;border-bottom:1px solid var(--border);margin-bottom:10px}
+.brand b{font-family:var(--serif);font-size:23px;font-weight:900;color:var(--primary);letter-spacing:1px;line-height:1}
+.brand small{display:block;font-family:var(--sans);font-size:9.5px;letter-spacing:.9px;color:var(--muted);font-weight:600;margin-top:3px;text-transform:uppercase}
+.nav-btn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:none;background:transparent;padding:12px 14px;border-radius:13px;font-weight:600;font-size:14.5px;color:var(--muted)}
+.nav-btn:hover{background:var(--surface2);color:var(--text)}
+.nav-btn.active{background:var(--primary-soft);color:var(--primary);box-shadow:inset 3px 0 0 var(--primary)}
+.nav-btn .ic{font-size:18px;width:24px;text-align:center}
+.side-foot{margin-top:auto;display:grid;gap:8px}
+.top{display:none}
+.bottom{display:none}
+.main{padding:26px 30px 60px;max-width:1220px;width:100%}
+.hero{position:relative;background:radial-gradient(circle at 90% 10%,rgba(241,207,126,.35),transparent 45%),linear-gradient(120deg,#8f0d14,#c8102e 70%,#e11d2e);color:#fff;border-radius:24px;padding:24px 28px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center;margin-bottom:20px;box-shadow:var(--shadow);border-bottom:4px solid var(--gold)}
+body.dark .hero{background:radial-gradient(circle at 90% 10%,rgba(227,187,98,.22),transparent 45%),linear-gradient(120deg,#4a070c,#8a0f1c 70%,#b5121b)}
+.hero h2{font-size:26px;font-weight:800}
+.hero p{opacity:.9;font-size:14px;margin-top:3px}
+.hero select{background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.4);margin-top:10px;width:auto;padding:8px 12px}
+.hero select option{color:#111}
+.prog{min-width:230px;background:rgba(255,255,255,.16);padding:13px 16px;border-radius:15px;backdrop-filter:blur(4px)}
+.prog .l{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:7px}
+.prog .bar{height:10px;border-radius:99px;background:rgba(255,255,255,.28);overflow:hidden}
+.prog .bar i{display:block;height:100%;background:linear-gradient(90deg,#f1cf7e,#fff3c9);width:0;transition:width .4s}
+.pill-admin{background:var(--gold);color:#2a1d00;font-size:10.5px;padding:3px 9px;border-radius:99px;font-weight:800;margin-left:6px}
+.live-banner{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--danger-soft);border:1.5px solid var(--live);border-radius:16px;padding:12px 16px;margin-bottom:18px;animation:glow 2s infinite}
+.live-banner b{flex:1;min-width:160px}
+@keyframes glow{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--live) 18%,transparent)}}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.card{position:relative;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow);transition:.2s}
+.card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--primary) 45%,var(--border))}
+.card.done{border-color:var(--ok);background:var(--ok-soft)}
+.card.islive{border-color:var(--live);background:var(--danger-soft)}
+.card.ended{opacity:.78}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:4px 11px;border-radius:999px;background:var(--primary-soft);color:var(--primary);text-transform:uppercase;letter-spacing:.4px}
+.badge.ok{background:var(--ok);color:#fff}
+body.dark .badge.ok{color:#05250f}
+.badge.live{background:var(--live);color:#fff;animation:pulse 1.4s infinite}
+.badge.grey{background:var(--surface2);color:var(--muted);border:1px solid var(--border)}
+.badge.warn{background:var(--warn-soft);color:var(--warn)}
+.badge.gold{background:var(--gold-soft);color:var(--gold);border:1px solid var(--gold)}
+@keyframes pulse{50%{opacity:.65}}
+.card h3{font-size:18px}
+.muted{color:var(--muted);font-size:13px}
+.price{font-family:var(--serif);font-size:30px;font-weight:800;color:var(--primary)}
+.feat{list-style:none;font-size:13.5px;color:var(--muted);display:grid;gap:5px}
+.between{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.actions .btn{flex:1}
+.lock{text-align:center;padding:46px 20px;background:var(--surface);border:2px dashed var(--primary);border-radius:22px}
+.lock .e{font-size:52px}
+.lock h3{font-size:23px;margin:8px 0}
+.lock p{color:var(--muted);max-width:460px;margin:0 auto 16px;font-size:14px}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:34px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{white-space:nowrap;border:1.5px solid var(--border);background:var(--surface);padding:9px 17px;border-radius:99px;font-weight:600;font-size:13.5px;color:var(--text)}
+.tabs button.active{background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;border-color:transparent}
+.controls{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+.controls input{max-width:260px}
+.panel{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r);padding:22px;margin-bottom:18px;box-shadow:var(--shadow)}
+.panel h3{margin-bottom:12px;color:var(--primary);font-size:19px}
+.panel.golive{border-color:var(--live);background:linear-gradient(180deg,var(--danger-soft),var(--surface) 60%)}
+.steps{display:grid;gap:8px;margin:10px 0 16px;font-size:14px}
+.steps div{display:flex;gap:10px;align-items:flex-start}
+.steps i{flex:none;width:24px;height:24px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 14px}
+.fld[data-t]{display:none}
+form[data-type=live] .fld[data-t~=live],form[data-type=recorded] .fld[data-t~=recorded],form[data-type=chapter] .fld[data-t~=chapter]{display:block}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle}
+th{color:var(--muted);font-size:12px;text-transform:uppercase}
+.tbl{overflow-x:auto}
+.banner{background:var(--warn-soft);color:var(--warn);border:1.5px solid var(--warn);padding:14px 18px;margin:14px;border-radius:14px;font-weight:600;font-size:14px}
+
+/* ---------- modal / watch ---------- */
+.ov{position:fixed;inset:0;background:rgba(15,5,6,.74);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:18px;z-index:1000}
+.modal{background:var(--surface);width:100%;max-width:580px;max-height:92vh;overflow-y:auto;border-radius:24px;padding:24px;border:1px solid var(--border);border-top:4px solid var(--primary);box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.modal.wide{max-width:1020px}
+.modal h3{font-size:21px;color:var(--primary);margin-bottom:14px}
+.box{background:var(--surface2);border:1px solid var(--border);padding:14px;border-radius:13px;font-size:14px;line-height:1.6;margin-bottom:14px;white-space:pre-wrap}
+.prow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
+.prow span:first-child{color:var(--muted);font-weight:500}
+.prow span:last-child{font-weight:600;text-align:right;word-break:break-all}
+.mfoot{display:flex;justify-content:flex-end;gap:10px;margin-top:16px;flex-wrap:wrap}
+.watch{display:grid;gap:12px}
+.watch.withchat{grid-template-columns:1fr 340px}
+.player{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:15px;overflow:hidden}
+.player iframe,.player video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.chat{width:100%;height:100%;min-height:420px;border:1px solid var(--border);border-radius:15px;background:var(--surface2)}
+.qr{display:block;margin:10px auto;border-radius:14px;background:#fff;padding:8px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:#1c0b0d;color:#fff;border:1px solid var(--gold);padding:12px 18px;border-radius:13px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:3000;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.spinner{display:grid;place-items:center;min-height:50vh;color:var(--muted);font-weight:600}
+
+
+/* ---------- press effect ---------- */
+.btn:active,.fab:active,.chip:active{transform:scale(.96)}
+
+/* ---------- floating buttons ---------- */
+.fabs{position:fixed;right:16px;bottom:24px;display:flex;flex-direction:column;gap:12px;z-index:70;align-items:flex-end}
+.fab{height:54px;min-width:54px;border-radius:99px;border:none;padding:0 20px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:14px;color:#fff;background:linear-gradient(135deg,var(--primary),var(--primary2));box-shadow:0 12px 28px rgba(181,18,27,.45);transition:.2s;text-decoration:none;cursor:pointer}
+.fab:hover{transform:translateY(-2px)}
+.fab.live{animation:fabpulse 1.7s infinite}
+.fab.wa{background:linear-gradient(135deg,#128c7e,#25d366);box-shadow:0 12px 28px rgba(18,140,126,.4)}
+.fab.round{width:48px;min-width:48px;height:48px;padding:0;font-size:22px;background:var(--surface);color:var(--text);border:1.5px solid var(--border);box-shadow:var(--shadow)}
+.fab.hide{display:none}
+.fab .cnt{background:#fff;color:var(--primary);border-radius:99px;padding:1px 9px;font-size:12.5px}
+@keyframes fabpulse{0%,100%{box-shadow:0 12px 28px rgba(181,18,27,.45),0 0 0 0 rgba(225,29,46,.5)}50%{box-shadow:0 12px 28px rgba(181,18,27,.45),0 0 0 14px rgba(225,29,46,0)}}
+
+/* ---------- payment modal ---------- */
+.paytop{display:flex;justify-content:space-between;align-items:center;gap:14px;background:var(--primary-soft);border:1.5px solid var(--border);border-radius:18px;padding:14px 18px;margin-bottom:12px}
+.amt{font-family:var(--serif);font-size:36px;font-weight:900;color:var(--primary);line-height:1.1}
+.ring{position:relative;width:82px;height:82px;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .rbg{fill:none;stroke:var(--border);stroke-width:4}
+.ring .rfg{fill:none;stroke:var(--primary);stroke-width:4;stroke-linecap:round;stroke-dasharray:119.4;stroke-dashoffset:0;transition:stroke-dashoffset 1s linear}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.ring.low .rfg{stroke:var(--warn)}
+.ring.low b{color:var(--warn)}
+.qrbox{position:relative;max-width:290px;margin:12px auto;padding:14px;background:#fff;border-radius:22px;border:3px solid var(--gold);box-shadow:var(--shadow);text-align:center;color:#1c1a2e}
+.qrbox img{width:100%;border-radius:12px;display:block;transition:.3s}
+.qrbox.exp img{filter:blur(9px) grayscale(1)}
+.qrbox .qrname{font-family:var(--serif);font-weight:800;font-size:18px;margin-top:8px}
+.qrbox .muted{color:#6f6670}
+.expired{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;background:rgba(255,255,255,.85);border-radius:20px;font-weight:700;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--border);background:var(--surface2);color:var(--text);border-radius:99px;padding:8px 14px;font-weight:600;font-size:13.5px;transition:.15s}
+.chip.sel{background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;border-color:transparent;box-shadow:0 6px 14px rgba(181,18,27,.3)}
+
+/* ---------- success overlay ---------- */
+.succ{position:fixed;inset:0;z-index:2500;background:rgba(10,3,4,.82);backdrop-filter:blur(5px);display:grid;place-items:center;padding:20px}
+.succ-card{background:var(--surface);border-radius:28px;padding:30px 24px;max-width:380px;width:100%;text-align:center;border-top:5px solid var(--ok);box-shadow:0 30px 70px rgba(0,0,0,.5);animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+.succ-card h3{font-size:24px;margin-bottom:6px}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+.tick{width:96px;height:96px;display:block;margin:0 auto 10px}
+.tick .tc{fill:none;stroke:var(--ok);stroke-width:3;stroke-dasharray:151;stroke-dashoffset:151;animation:draw .6s ease forwards}
+.tick .tp{fill:none;stroke:var(--ok);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:draw .4s .55s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.confetti-wrap{position:fixed;inset:0;pointer-events:none;z-index:2600;overflow:hidden}
+.confetti-wrap i{position:absolute;top:-24px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(112vh) rotate(720deg)}}
+
+/* ---------- admin payment ledger ---------- */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:var(--surface);border:1.5px solid var(--border);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.stat b{display:block;font-family:var(--serif);font-size:26px;color:var(--primary)}
+.stat span{font-size:12px;color:var(--muted);font-weight:600}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.pcard{background:var(--surface);border:1.5px solid var(--border);border-left:5px solid var(--warn);border-radius:16px;padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:2px}
+.pcard.approved{border-left-color:var(--ok)}
+.pcard.rejected{border-left-color:var(--danger)}
+.pcard .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.pcard .acts .btn{flex:1}
+.badge.bad{background:var(--danger-soft);color:var(--danger)}
+
+/* ---------- responsive ---------- */
+@media(max-width:900px){
+  .auth{grid-template-columns:1fr}
+  .auth-hero{display:none}
+  .app{grid-template-columns:1fr}
+  .side{display:none}
+  .top{display:flex;position:sticky;top:0;z-index:50;background:var(--surface);border-bottom:2px solid var(--primary);padding:9px 14px;justify-content:space-between;align-items:center}
+  .top .brand{padding:0;border:none;margin:0}
+  .top .brand b{font-size:20px}
+  .top .tb{display:flex;gap:8px}
+  .main{padding:16px 14px 100px}
+  .hero{padding:18px;border-radius:20px}
+  .hero h2{font-size:21px}
+  .fabs{right:12px;bottom:calc(84px + env(safe-area-inset-bottom))}
+  .pgrid{grid-template-columns:1fr}
+  .bottom{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--surface);border-top:1px solid var(--border);padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(0,0,0,.08)}
+  .bottom button{border:none;background:transparent;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;font-weight:600;color:var(--muted);padding:6px 2px;border-radius:12px}
+  .bottom button .ic{font-size:20px}
+  .bottom button.active{color:var(--primary);background:var(--primary-soft)}
+  .ov{align-items:flex-end;padding:0}
+  .modal{border-radius:24px 24px 0 0;max-height:95vh;padding:18px 14px calc(18px + env(safe-area-inset-bottom))}
+  .watch.withchat{grid-template-columns:1fr}
+  .chat{height:420px}
+  .row2{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr}
+  .controls input{max-width:none;width:100%}
+}
+</style>
+</head>
+<body>
+
+<div id="setupBanner" class="banner" hidden>
+  ⚙️ Firebase abhi set nahi hai. <b>index.html</b> ke upar <code>CONFIG.firebase</code> mein apni Firebase keys paste karein (FIREBASE-SETUP.txt dekhein).
+</div>
+
+<!-- ============ AUTH ============ -->
+<section class="auth" id="auth" hidden>
+  <div class="auth-hero">
+    <span class="logo" style="--s:110px" data-logo></span>
+    <h1>Knowledge<br><span class="gold">Imparting Classes</span></h1>
+    <p>Imparting Excellence. Crafting Bright Future.<br>Class 9 se 12 tak ki online padhai: live classes, recorded lectures aur chapter notes.</p>
+    <ul>
+      <li>🔴 Live Classes (seedha YouTube Live par)</li>
+      <li>🎥 Recorded Lectures</li>
+      <li>📚 Chapter Notes + Progress Tracker</li>
+      <li>📱 Mobile aur Computer dono par</li>
+    </ul>
+  </div>
+  <div class="auth-side">
+    <div class="auth-card">
+      <div class="lg"><span class="logo" style="--s:78px" data-logo></span></div>
+      <h2 id="authTitle">Welcome back</h2>
+      <p class="sub" id="authSub">Apne account mein login karein</p>
+      <div class="seg">
+        <button class="active" data-act="authTab" data-mode="login" id="tabLogin">Login</button>
+        <button data-act="authTab" data-mode="register" id="tabRegister">New Account</button>
+      </div>
+
+      <form id="loginForm" autocomplete="on">
+        <label class="field"><span>Email / Gmail</span><input type="email" id="loginEmail" required autocomplete="username" placeholder="example@gmail.com"></label>
+        <label class="field"><span>Password</span><input type="password" id="loginPassword" required autocomplete="current-password" placeholder="Password"></label>
+        <button class="btn block" id="loginBtn" type="submit">Login</button>
+        <button type="button" class="linkbtn" data-act="forgot">Password bhool gaye?</button>
+      </form>
+
+      <form id="registerForm" hidden autocomplete="on">
+        <label class="field"><span>Student Name</span><input id="rName" required maxlength="60" placeholder="Aapka naam"></label>
+        <div class="row2">
+          <label class="field"><span>Mobile Number</span><input id="rPhone" type="tel" inputmode="numeric" maxlength="10" required placeholder="10 digit number"></label>
+          <label class="field"><span>Class</span>
+            <select id="rClass" required><option value="">Select</option><option>9</option><option>10</option><option>11</option><option>12</option></select></label>
+        </div>
+        <label class="field"><span>Board</span>
+          <select id="rBoard" required><option value="">Select</option><option>CBSE</option><option>UP Board</option><option>ICSE</option><option>State Board</option></select></label>
+        <label class="field"><span>Email / Gmail</span><input type="email" id="rEmail" required autocomplete="username" placeholder="example@gmail.com"></label>
+        <label class="field"><span>Password (kam se kam 6 akshar)</span><input type="password" id="rPass" minlength="6" required autocomplete="new-password"></label>
+        <button class="btn block" id="registerBtn" type="submit">Create Account</button>
+      </form>
+      <p class="msg" id="authMsg"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ APP ============ -->
+<div class="app" id="app" hidden>
+  <aside class="side">
+    <div class="brand"><span class="logo" style="--s:50px" data-logo></span><div><b>KIC</b><small>Knowledge Imparting Classes</small></div></div>
+    <div id="navSide"></div>
+    <div class="side-foot">
+      <button class="btn ghost" data-act="theme" id="themeBtn">🌙 Dark Mode</button>
+      <button class="btn ghost" data-act="account">👤 My Account</button>
+    </div>
+  </aside>
+  <div>
+    <header class="top">
+      <div class="brand"><span class="logo" style="--s:38px" data-logo></span><div><b>KIC</b></div></div>
+      <div class="tb">
+        <button class="btn ghost sm" data-act="theme" id="themeBtn2">🌙</button>
+        <button class="btn sm" data-act="account">👤</button>
+      </div>
+    </header>
+    <main class="main">
+      <div class="live-banner" id="liveBanner" hidden></div>
+      <div class="hero">
+        <div>
+          <h2 id="heroTitle">Welcome!</h2>
+          <p id="heroSub"></p>
+          <select id="adminCls" hidden>
+            <option value="9">View: Class 9</option><option value="10">View: Class 10</option>
+            <option value="11">View: Class 11</option><option value="12">View: Class 12</option>
+          </select>
+        </div>
+        <div class="prog">
+          <div class="l"><span>Syllabus Progress</span><span id="progText">0%</span></div>
+          <div class="bar"><i id="progFill"></i></div>
+        </div>
+      </div>
+      <div id="view"><div class="spinner">Loading...</div></div>
+    </main>
+  </div>
+  <nav class="bottom" id="navBottom"></nav>
+</div>
+
+<div id="modalRoot"></div>
+<div class="fabs" id="fabs"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* Logo: "logo.png" naam ki file index.html ke saath rakhein. Na mile to KIC badge dikhega. */
+document.querySelectorAll("[data-logo]").forEach((el) => {
+  el.innerHTML = '<img src="logo.png" alt="KIC" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'"><span class="fb">KIC</span>';
+});
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, sendPasswordResetEmail }
+  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, deleteDoc, collection, query, where, onSnapshot, serverTimestamp, deleteField }
+  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* =====================================================================
+   CONFIG  -  sirf yahi hissa aapko badalna hai
+   ===================================================================== */
+const CONFIG = {
+  firebase: {
+    apiKey: "AIzaSyBVJn6RwX3piamVyfCDhtsAKLpPX7r9h3s",
+    authDomain: "knowledgeimpartingclasses.firebaseapp.com",
+    projectId: "knowledgeimpartingclasses",
+    storageBucket: "knowledgeimpartingclasses.firebasestorage.app",
+    messagingSenderId: "991053911609",
+    appId: "1:991053911609:web:ac51dc1e0d3747c45c5fe8"
+  },
+  // Sir ka UPI (QR image se nikali gayi). Student QR scan karke pay karta hai, UTR daalta hai, admin approve karta hai.
+  upi: { id: "930700305@axl", name: "Qumar Tauhid" },
+  payTimerSec: 600,                       // QR ka timer (10 minute)
+  payApps: ["PhonePe", "Google Pay", "Paytm", "BHIM", "Amazon Pay", "Other"],
+  support: { whatsapp: "" },              // sir ka WhatsApp number, jaise "919876543210" (khali = button nahi dikhega)
+  youtubeChannel: "https://www.youtube.com/@KI_classes",
+  batches: {
+    "9":  { name: "Class 9 Foundation Batch",     price: 499,  desc: "Maths, Physics & Chemistry • Full Year",    validity: "Valid till March 2027" },
+    "10": { name: "Class 10 Board Topper Batch",  price: 699,  desc: "Maths, Physics & Chemistry • Board PYQs",   validity: "Valid till March 2027" },
+    "11": { name: "Class 11 Science Batch",       price: 999,  desc: "Physics, Chemistry & Mathematics",          validity: "Valid till March 2027" },
+    "12": { name: "Class 12 Board Mission Batch", price: 1199, desc: "Physics, Chemistry & Maths • Mission 95%+", validity: "Valid till March 2027" }
+  }
+};
+
+const QR_IMG = "data:image/png;base64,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";
+
+const SYLLABUS = {
+  "9": {
+    "Mathematics": [["Number Systems","Real numbers, rational and irrational numbers, laws of exponents, rationalising denominators."],["Polynomials","Zeros of a polynomial, remainder theorem, factor theorem, algebraic identities."],["Coordinate Geometry","Cartesian plane, plotting points (x, y), quadrants, distance from axes."],["Lines and Angles","Parallel lines, transversal, vertically opposite angles, angle sum property."]],
+    "Physics": [["Motion","Distance vs displacement, speed vs velocity, acceleration, equations of motion."],["Force and Laws of Motion","Newton's three laws, inertia and momentum."],["Gravitation","Universal law of gravitation, free fall, mass vs weight, buoyancy."]],
+    "Chemistry": [["Matter in Our Surroundings","States of matter, evaporation, latent heat, effect of temperature and pressure."],["Is Matter Around Us Pure?","Mixtures, solutions, colloids, suspensions, separation techniques."],["Atoms and Molecules","Laws of chemical combination, Dalton's theory, mole concept, chemical formulae."]]
+  },
+  "10": {
+    "Mathematics": [["Real Numbers","Fundamental Theorem of Arithmetic, HCF and LCM using prime factorisation."],["Quadratic Equations","Standard form, factorisation, quadratic formula, nature of roots."],["Introduction to Trigonometry","Trigonometric ratios, standard angles and identities."]],
+    "Physics": [["Light - Reflection and Refraction","Mirror formula, lens formula, magnification, refractive index."],["The Human Eye and the Colourful World","Defects of vision, dispersion through a prism, atmospheric refraction."],["Electricity","Ohm's law, resistance in series and parallel, heating effect, electric power."]],
+    "Chemistry": [["Chemical Reactions and Equations","Balancing equations, combination, decomposition, displacement, redox."],["Acids, Bases and Salts","pH scale, indicators, neutralisation, baking soda, washing soda, POP."],["Metals and Non-metals","Properties, reactivity series, ionic bonding, metallurgy."]]
+  },
+  "11": {
+    "Physics": [["Units and Measurements","SI units, significant figures, dimensional analysis."],["Laws of Motion","Impulse, friction, circular motion on banked roads, free body diagrams."]],
+    "Chemistry": [["Some Basic Concepts of Chemistry","Mole concept, stoichiometry, limiting reagent, molarity, molality."],["Chemical Bonding","VSEPR theory, hybridisation, Molecular Orbital Theory."]],
+    "Mathematics": [["Sets, Relations and Functions","Venn diagrams, domain and range, types of relations and functions."],["Limits and Derivatives","Standard limits, first principle, product and quotient rules."]]
+  },
+  "12": {
+    "Physics": [["Electric Charges and Fields","Coulomb's law, field lines, dipole, Gauss's law applications."],["Ray Optics and Optical Instruments","TIR, lens maker's formula, prism, microscope, telescope."]],
+    "Chemistry": [["Solutions","Raoult's law, ideal vs non-ideal solutions, colligative properties."],["Electrochemistry","Nernst equation, Kohlrausch's law, conductance, Faraday's laws."]],
+    "Mathematics": [["Matrices and Determinants","Matrix multiplication, inverse, adjoint, solving linear equations."],["Integrals","Substitution, partial fractions, integration by parts, definite integrals."]]
+  }
+};
+
+/* =====================================================================
+   HELPERS
+   ===================================================================== */
+const $ = (id) => document.getElementById(id);
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const safeUrl = (u) => { try { const x = new URL(String(u || "").trim()); return /^https?:$/.test(x.protocol) ? x.href : ""; } catch { return ""; } };
+const pad2 = (n) => String(n).padStart(2, "0");
+const todayISO = () => { const d = new Date(); return `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`; };
+const nowHM = () => { const d = new Date(); return `${pad2(d.getHours())}:${pad2(d.getMinutes())}`; };
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const fmtDate = (iso) => { const p = String(iso || "").split("-").map(Number); return p.length === 3 && p[0] ? `${pad2(p[2])} ${MONTHS[p[1]-1]}` : ""; };
+const fmt12 = (t) => { const [h,m] = t.split(":").map(Number); return `${h % 12 || 12}:${pad2(m)} ${h >= 12 ? "PM" : "AM"}`; };
+const toMin = (t) => { const [h,m] = t.split(":").map(Number); return h*60+m; };
+const rupees = (n) => "₹" + Number(n).toLocaleString("en-IN");
+const classes = ["9","10","11","12"];
+const subjectsFor = (cls) => Object.keys(SYLLABUS[cls] || {});
+
+let toastT;
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("show"),3200); }
+
+function ytId(u){
+  try{
+    const x=new URL(u); let id="";
+    if(x.hostname.includes("youtu.be")) id=x.pathname.slice(1);
+    else if(x.hostname.includes("youtube.com")){
+      if(x.pathname==="/watch") id=x.searchParams.get("v")||"";
+      else { const m=x.pathname.match(/^\/(live|embed|shorts)\/([\w-]{6,})/); if(m) id=m[2]; }
+    }
+    return /^[\w-]{6,}$/.test(id) ? id : "";
+  }catch{ return ""; }
+}
+
+/* =====================================================================
+   FIREBASE
+   ===================================================================== */
+const configured = !String(CONFIG.firebase.apiKey).startsWith("PASTE");
+let app, auth, db;
+if (configured) { app = initializeApp(CONFIG.firebase); auth = getAuth(app); db = getFirestore(app); }
+else { $("setupBanner").hidden = false; showAuth(); }
+
+/* =====================================================================
+   STATE
+   ===================================================================== */
+const S = {
+  user: null, profile: null, isAdmin: false,
+  purch: {}, content: [], progress: { completed: {}, notes: {} },
+  tab: "batches", subject: "", adminCls: null, adminSub: "live",
+  pending: [], pendingProfile: null, buyCls: "",
+  allPurch: [], users: {}, payFilter: "all", payQ: ""
+};
+let unsubs = [], unsubContent = null, unsubPending = null, contentCls = null;
+let seenLive = null, adminPurchLoaded = false;
+
+const viewClass = () => S.isAdmin && S.adminCls ? S.adminCls : (S.profile?.studentClass || "9");
+const hasAccess = (cls) => S.isAdmin || S.purch[cls]?.status === "approved";
+
+/* ---------- theme ---------- */
+function applyTheme(dark){
+  document.body.classList.toggle("dark", dark);
+  $("themeBtn").textContent = dark ? "☀️ Light Mode" : "🌙 Dark Mode";
+  $("themeBtn2").textContent = dark ? "☀️" : "🌙";
+  document.querySelector('meta[name=theme-color]').content = dark ? "#0c0708" : "#b5121b";
+}
+applyTheme(localStorage.getItem("kic_theme") === "dark");
+
+/* =====================================================================
+   AUTH
+   ===================================================================== */
+function setMsg(m, ok){ const e=$("authMsg"); e.textContent=m; e.classList.toggle("ok",!!ok); }
+function authError(e){
+  const c = e?.code || "";
+  if (/invalid-credential|wrong-password|user-not-found|invalid-login/.test(c)) return "Email ya password galat hai.";
+  if (c.includes("email-already-in-use")) return "Is email se account pehle se hai. Login karein.";
+  if (c.includes("weak-password")) return "Password kam se kam 6 akshar ka rakhein.";
+  if (c.includes("too-many-requests")) return "Bahut zyada koshish. Thodi der baad try karein.";
+  if (c.includes("network")) return "Internet check karein.";
+  if (c.includes("invalid-email")) return "Email sahi nahi hai.";
+  if (c.includes("unauthorized-domain")) return "Ye website Firebase ke Authorized domains mein add nahi hai.";
+  return "Kuch gadbad hui: " + (e?.message || c);
+}
+function authTab(mode){
+  const login = mode === "login";
+  $("loginForm").hidden = !login; $("registerForm").hidden = login;
+  $("tabLogin").classList.toggle("active", login); $("tabRegister").classList.toggle("active", !login);
+  $("authTitle").textContent = login ? "Welcome back" : "Naya account banayein";
+  $("authSub").textContent = login ? "Apne account mein login karein" : "Class aur board chunkar shuru karein";
+  setMsg("");
+}
+$("loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!configured) return setMsg("Pehle Firebase config bharein.");
+  const b = $("loginBtn"); b.disabled = true;
+  try { await signInWithEmailAndPassword(auth, $("loginEmail").value.trim(), $("loginPassword").value); $("loginForm").reset(); setMsg(""); }
+  catch (err) { setMsg(authError(err)); }
+  finally { b.disabled = false; }
+});
+$("registerForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!configured) return setMsg("Pehle Firebase config bharein.");
+  const name=$("rName").value.trim(), phone=$("rPhone").value.trim(), cls=$("rClass").value, board=$("rBoard").value;
+  if (name.length < 2) return setMsg("Sahi naam likhein.");
+  if (!/^[6-9]\d{9}$/.test(phone)) return setMsg("10 digit ka sahi mobile number daalein.");
+  if (!cls || !board) return setMsg("Class aur board chunein.");
+  const b = $("registerBtn"); b.disabled = true;
+  S.pendingProfile = { name, phone, studentClass: cls, board };
+  try { await createUserWithEmailAndPassword(auth, $("rEmail").value.trim(), $("rPass").value); $("registerForm").reset(); setMsg(""); }
+  catch (err) { S.pendingProfile = null; setMsg(authError(err)); }
+  finally { b.disabled = false; }
+});
+async function forgot(){
+  const email = $("loginEmail").value.trim();
+  if (!email) return setMsg("Upar email likhein, phir 'Password bhool gaye' dabayein.");
+  try { await sendPasswordResetEmail(auth, email); setMsg("Reset link aapke email par bhej diya gaya.", true); }
+  catch (err) { setMsg(authError(err)); }
+}
+function unsubAll(){
+  unsubs.forEach((u) => u()); unsubs = [];
+  if (unsubContent) { unsubContent(); unsubContent = null; }
+  if (unsubPending) { unsubPending(); unsubPending = null; }
+  contentCls = null; seenLive = null; adminPurchLoaded = false;
+}
+
+if (configured) onAuthStateChanged(auth, async (u) => {
+  unsubAll();
+  if (!u) { S.user = null; S.profile = null; S.isAdmin = false; S.purch = {}; S.content = []; showAuth(); return; }
+  S.user = u;
+  try {
+    const [adm, prof] = await Promise.all([getDoc(doc(db,"admins",u.uid)), getDoc(doc(db,"users",u.uid))]);
+    S.isAdmin = adm.exists();
+    if (prof.exists()) S.profile = prof.data();
+    else {
+      const base = S.pendingProfile || { name: (u.email || "Student").split("@")[0], phone: "", studentClass: S.isAdmin ? "12" : "9", board: "CBSE" };
+      S.profile = { ...base, email: u.email };
+      await setDoc(doc(db,"users",u.uid), { ...S.profile, createdAt: serverTimestamp() });
+    }
+    S.pendingProfile = null;
+    S.adminCls = null; S.tab = S.isAdmin ? "admin" : "batches"; S.adminSub = "live";
+    S.subject = subjectsFor(viewClass())[0];
+    subscribeAll(); showApp();
+  } catch (err) { console.error(err); toast("Load nahi ho paya: " + (err.code || err.message)); }
+});
+
+function showAuth(){ $("auth").hidden = false; $("app").hidden = true; authTab("login"); const f = $("fabs"); if (f) f.innerHTML = ""; }
+function showApp(){ $("auth").hidden = true; $("app").hidden = false; renderAll(); }
+
+function subscribeAll(){
+  const uid = S.user.uid;
+  unsubs.push(onSnapshot(query(collection(db,"purchases"), where("uid","==",uid)), (snap) => {
+    const m = {}; snap.forEach((d) => { m[d.data().cls] = { id: d.id, ...d.data() }; });
+    S.purch = m; subscribeContent(); renderAll(); checkPurchaseEvents();
+  }, (e) => console.error("purchases", e)));
+  unsubs.push(onSnapshot(doc(db,"progress",uid), (d) => {
+    const x = d.exists() ? d.data() : {};
+    S.progress = { completed: x.completed || {}, notes: x.notes || {} };
+    updateProgress(); if (S.tab === "chapters") fillChapters();
+  }, (e) => console.error("progress", e)));
+  if (S.isAdmin) {
+    unsubPending = onSnapshot(collection(db,"purchases"), (snap) => {
+      S.allPurch = snap.docs.map((d) => ({ id: d.id, ...d.data({ serverTimestamps: "estimate" }) }));
+      S.pending = S.allPurch.filter((p) => p.status === "pending");
+      if (adminPurchLoaded) {
+        snap.docChanges().forEach((ch) => {
+          const x = ch.doc.data();
+          if ((ch.type === "added" || ch.type === "modified") && x.status === "pending") {
+            sounds.alert(); toast(`💰 Nayi payment request: ${x.name || "student"} (Class ${x.cls})`);
+          }
+        });
+      }
+      adminPurchLoaded = true;
+      renderNav(); renderFabs();
+      if (S.tab === "admin" && S.adminSub === "pay") fillPayments();
+    }, (e) => console.error("purchases(admin)", e));
+    unsubs.push(onSnapshot(collection(db,"users"), (snap) => {
+      S.users = {}; snap.forEach((d) => { S.users[d.id] = d.data(); });
+      if (S.tab === "admin" && S.adminSub === "pay") fillPayments();
+    }, (e) => console.error("users(admin)", e)));
+  }
+}
+
+function subscribeContent(){
+  const cls = viewClass();
+  if (unsubContent && contentCls === cls && hasAccess(cls)) return;
+  if (unsubContent) { unsubContent(); unsubContent = null; }
+  contentCls = cls; seenLive = null;
+  if (!hasAccess(cls)) { S.content = []; fillBanner(); renderFabs(); return; }
+  unsubContent = onSnapshot(query(collection(db,"content"), where("cls","==",cls)), (snap) => {
+    S.content = snap.docs.map((d) => ({ id: d.id, ...d.data({ serverTimestamps: "estimate" }) }))
+      .sort((a,b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
+    notifyLive(); fillBanner(); renderFabs(); refreshCurrentTab(); updateProgress();
+  }, (e) => { console.error("content", e); toast("Content load nahi hua (rules / purchase check karein)."); });
+}
+
+/* =====================================================================
+   NAV + RENDER
+   ===================================================================== */
+const NAV = [
+  { id:"batches",  ic:"🛒", label:"Batches",  full:"Batches (Store)" },
+  { id:"live",     ic:"🔴", label:"Live",     full:"Live Classes" },
+  { id:"recorded", ic:"🎥", label:"Lectures", full:"Recorded Lectures" },
+  { id:"chapters", ic:"📚", label:"Notes",    full:"Chapters & Notes" }
+];
+function renderNav(){
+  const items = [...NAV];
+  if (S.isAdmin) items.push({ id:"admin", ic:"⚙️", label:"Admin", full:"Admin Panel" });
+  const dot = S.isAdmin && S.pending.length ? ` <span class="badge warn">${S.pending.length}</span>` : "";
+  $("navSide").innerHTML = items.map((n) => `<button class="nav-btn ${S.tab===n.id?"active":""}" data-act="tab" data-tab="${n.id}"><span class="ic">${n.ic}</span>${n.full}${n.id==="admin"?dot:""}</button>`).join("");
+  $("navBottom").innerHTML = items.map((n) => `<button class="${S.tab===n.id?"active":""}" data-act="tab" data-tab="${n.id}"><span class="ic">${n.ic}</span>${n.label}${n.id==="admin"&&S.pending.length?" •":""}</button>`).join("");
+}
+function renderAll(){
+  if (!S.profile) return;
+  const cls = viewClass();
+  $("heroTitle").textContent = `Welcome, ${S.profile.name}!`;
+  $("heroSub").innerHTML = S.isAdmin
+    ? `Admin mode <span class="pill-admin">ADMIN</span> • Viewing Class ${esc(cls)}`
+    : `Class ${esc(S.profile.studentClass)} (${esc(S.profile.board)}) • ${esc(S.profile.email || S.user.email)}`;
+  const sel = $("adminCls"); sel.hidden = !S.isAdmin; sel.value = cls;
+  renderNav(); renderTab(); updateProgress(); fillBanner(); renderFabs();
+}
+function refreshCurrentTab(){
+  if (S.tab === "live") fillLive();
+  else if (S.tab === "recorded") fillRecorded();
+  else if (S.tab === "chapters") fillChapters();
+  else if (S.tab === "admin" && S.adminSub === "live") fillLiveNowList();
+}
+function switchTab(t){ S.tab = t; renderNav(); renderTab(); renderFabs(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+
+function lockedHTML(name){
+  const cls = viewClass(), b = CONFIG.batches[cls], p = S.purch[cls];
+  const pending = p?.status === "pending";
+  return `<div class="lock"><div class="e">${pending ? "⏳" : "🔒"}</div>
+    <h3>${esc(name)} ${pending ? "ke liye Payment Verify ho rahi hai" : "Locked"}</h3>
+    <p>${pending ? "Aapki payment request admin ke paas hai. Approve hote hi sab kuch khul jayega."
+      : `Class ${esc(cls)} ka ${esc(name)} dekhne ke liye <b>${esc(b.name)}</b> (${rupees(b.price)}) kharidein.`}</p>
+    <button class="btn" data-act="tab" data-tab="batches">🛒 Batches dekhein</button></div>`;
+}
+function renderTab(){
+  const v = $("view"), cls = viewClass();
+  if (S.tab === "batches") return fillBatches();
+  if (S.tab === "admin") return renderAdmin();
+  const names = { live:"Live Classes", recorded:"Recorded Lectures", chapters:"Chapters & Notes" };
+  if (!hasAccess(cls)) { v.innerHTML = lockedHTML(names[S.tab]); return; }
+  if (S.tab === "live") { v.innerHTML = `<div class="grid" id="liveGrid"></div>`; fillLive(); }
+  else if (S.tab === "recorded") { v.innerHTML = `<div class="grid" id="recGrid"></div>`; fillRecorded(); }
+  else if (S.tab === "chapters") {
+    if (!subjectsFor(cls).includes(S.subject)) S.subject = subjectsFor(cls)[0];
+    v.innerHTML = `<div class="controls"><div class="tabs" id="subTabs"></div><input id="chSearch" placeholder="🔍 Chapter search..." /></div><div class="grid" id="chGrid"></div>`;
+    fillChapters();
+  }
+}
+
+/* ---------- Batches ---------- */
+function fillBatches(){
+  $("view").innerHTML = `<div class="grid">${classes.map((cls) => {
+    const b = CONFIG.batches[cls], p = S.purch[cls], st = p?.status;
+    const owned = st === "approved" || S.isAdmin;
+    const badge = owned ? `<span class="badge ok">${S.isAdmin ? "ADMIN ACCESS" : "PURCHASED ✓"}</span>` : st === "pending" ? `<span class="badge warn">VERIFICATION PENDING</span>` : st === "rejected" ? `<span class="badge" style="background:var(--danger-soft);color:var(--danger)">REJECTED</span>` : `<span class="badge gold">CLASS ${cls}</span>`;
+    const btn = owned ? `<button class="btn ghost block" data-act="openBatch" data-cls="${cls}">Unlocked, Open Batch</button>`
+      : st === "pending" ? `<button class="btn ghost block" data-act="buy" data-cls="${cls}">⏳ Status dekhein</button>`
+      : `<button class="btn block" data-act="buy" data-cls="${cls}">Buy Now (${rupees(b.price)})</button>`;
+    return `<div class="card ${owned ? "done" : ""}">
+      <div>${badge}<h3 style="margin-top:8px">${esc(b.name)}</h3><p class="muted" style="margin:4px 0 10px">${esc(b.desc)}</p><div class="price">${rupees(b.price)}</div></div>
+      <ul class="feat"><li>✅ Daily Live Classes</li><li>✅ All Recorded Lectures</li><li>✅ Chapter Notes & Tracker</li><li>📅 ${esc(b.validity)}</li></ul>${btn}</div>`;
+  }).join("")}</div>`;
+}
+
+/* ---------- Live ---------- */
+function liveWindow(it){
+  const now = new Date();
+  let y, m, d;
+  if (it.repeat === "daily" || !it.date) { y = now.getFullYear(); m = now.getMonth(); d = now.getDate(); }
+  else { const p = it.date.split("-").map(Number); y = p[0]; m = p[1]-1; d = p[2]; }
+  const [sh,sm] = it.start.split(":").map(Number), [eh,em] = it.end.split(":").map(Number);
+  return { s: new Date(y,m,d,sh,sm), e: new Date(y,m,d,eh,em), now };
+}
+function liveStatus(it){
+  if (it.instant) return it.liveState === "live" ? "LIVE" : "ENDED";   // "Go Live" wali class
+  const w = liveWindow(it);
+  return w.now >= w.s && w.now < w.e ? "LIVE" : w.now < w.s ? "UPCOMING" : "ENDED";
+}
+function fillLive(){
+  const g = $("liveGrid"); if (!g) return;
+  const order = { LIVE:0, UPCOMING:1, ENDED:2 };
+  const items = S.content.filter((c) => c.type === "live").map((it) => ({ it, st: liveStatus(it) }))
+    .sort((a,b) => order[a.st] - order[b.st] || a.it.start.localeCompare(b.it.start));
+  if (!items.length) { g.innerHTML = `<div class="empty">Abhi koi live class nahi hai.</div>`; return; }
+  g.innerHTML = items.map(({ it, st }) => {
+    const badge = st === "LIVE" ? `<span class="badge live">● LIVE NOW</span>` : st === "UPCOMING" ? `<span class="badge">UPCOMING</span>` : `<span class="badge grey">ENDED</span>`;
+    const when = it.instant ? "Abhi chal rahi hai" : `${it.repeat === "daily" ? "Roz" : fmtDate(it.date)}, ${fmt12(it.start)} - ${fmt12(it.end)}`;
+    const label = st === "LIVE" ? "▶ Join Live Now" : st === "UPCOMING" ? "🔔 Watch / Reminder" : "Channel par dekhein";
+    return `<div class="card ${st==="LIVE"?"islive":""} ${st==="ENDED"?"ended":""}">
+      <div class="between">${badge}<span class="muted" style="font-weight:600">${esc(when)}</span></div>
+      <h3>${esc(it.subject)}</h3><p class="muted">${esc(it.title)}</p>
+      <div class="actions"><button class="btn ${st==="LIVE"?"live":"ghost"}" data-act="play" data-id="${esc(it.id)}">${label}</button>
+      ${S.isAdmin ? `<button class="btn danger sm" style="flex:0" data-act="delContent" data-id="${esc(it.id)}">🗑</button>` : ""}</div></div>`;
+  }).join("");
+}
+function fillBanner(){
+  const el = $("liveBanner"); if (!el) return;
+  const lives = S.content.filter((c) => c.type === "live" && liveStatus(c) === "LIVE");
+  if (!lives.length) { el.hidden = true; el.innerHTML = ""; return; }
+  const l = lives[0]; el.hidden = false;
+  el.innerHTML = `<span class="badge live">● LIVE NOW</span><b>${esc(l.subject)}: ${esc(l.title)}</b><button class="btn live sm" data-act="play" data-id="${esc(l.id)}">▶ Join Now</button>`;
+}
+function notifyLive(){
+  const ids = S.content.filter((c) => c.type === "live" && liveStatus(c) === "LIVE").map((c) => c.id);
+  if (seenLive && !S.isAdmin) { const fresh = ids.filter((i) => !seenLive.has(i)); if (fresh.length) toast("🔴 Live class shuru ho gayi! Join karein."); }
+  seenLive = new Set(ids);
+}
+
+/* ---------- Recorded ---------- */
+function fillRecorded(){
+  const g = $("recGrid"); if (!g) return;
+  const items = S.content.filter((c) => c.type === "recorded");
+  if (!items.length) { g.innerHTML = `<div class="empty">Abhi koi recorded lecture nahi hai.</div>`; return; }
+  g.innerHTML = items.map((r) => `<div class="card">
+    <div class="between"><span class="badge gold">RECORDED</span><span class="muted" style="font-weight:600">${esc(r.duration || "")} • ${esc(fmtDate(r.date))}</span></div>
+    <h3>${esc(r.subject)}</h3><p class="muted">${esc(r.title)}</p>
+    <div class="actions"><button class="btn navy" data-act="play" data-id="${esc(r.id)}">▶ Watch Recorded</button>
+    ${S.isAdmin ? `<button class="btn danger sm" style="flex:0" data-act="delContent" data-id="${esc(r.id)}">🗑</button>` : ""}</div></div>`).join("");
+}
+
+/* ---------- Chapters ---------- */
+function getChapters(cls, subject){
+  const built = ((SYLLABUS[cls] || {})[subject] || []).map(([title,note],i) => ({ id:`${cls}_${subject}_${i}`, title, note, builtin:true }));
+  const custom = S.content.filter((c) => c.type === "chapter" && c.subject === subject && c.cls === cls)
+    .sort((a,b) => (a.createdAt?.toMillis?.() || 0) - (b.createdAt?.toMillis?.() || 0))
+    .map((c) => ({ ...c, note: c.note || (c.fileUrl ? "Attached notes file dekhein." : "Teacher dwara joda gaya chapter.") }));
+  return [...built, ...custom];
+}
+function findChapter(id){
+  const cls = viewClass();
+  for (const s of subjectsFor(cls)) { const f = getChapters(cls, s).find((c) => c.id === id); if (f) return f; }
+  return null;
+}
+function fillChapters(){
+  const g = $("chGrid"); if (!g) return;
+  const cls = viewClass();
+  $("subTabs").innerHTML = subjectsFor(cls).map((s) => `<button class="${s===S.subject?"active":""}" data-act="subject" data-s="${esc(s)}">${esc(s)}</button>`).join("");
+  const q = ($("chSearch")?.value || "").trim().toLowerCase();
+  const list = getChapters(cls, S.subject);
+  const html = list.map((ch, i) => {
+    if (q && !ch.title.toLowerCase().includes(q)) return "";
+    const done = !!S.progress.completed[ch.id];
+    const tags = ch.fileUrl ? `<span class="badge grey">📎 Notes file</span>` : "";
+    return `<div class="card ${done?"done":""}">
+      <div><div class="between"><span class="badge gold">Chapter ${i+1}</span>
+        <span style="display:flex;gap:6px;align-items:center"><span class="badge ${done?"ok":"grey"}">${done?"Completed":"Pending"}</span>${S.isAdmin && !ch.builtin ? `<button class="btn danger sm" data-act="delContent" data-id="${esc(ch.id)}">🗑</button>` : ""}</span></div>
+        <h3 style="margin-top:8px">${esc(ch.title)}</h3><p class="muted" style="margin-top:6px">${esc(ch.note)}</p>${tags ? `<div style="margin-top:8px">${tags}</div>` : ""}</div>
+      <div class="actions"><button class="btn ghost" data-act="notes" data-id="${esc(ch.id)}">📝 Notes</button>
+      <button class="btn live" data-act="chVideo" data-id="${esc(ch.id)}">▶ Video</button>
+      <button class="btn ${done?"ok":"ghost"} block" style="flex-basis:100%" data-act="done" data-id="${esc(ch.id)}">${done ? "Completed ✓ (Undo)" : "Mark as Completed"}</button></div></div>`;
+  }).join("");
+  g.innerHTML = html || `<div class="empty">Koi chapter nahi mila.</div>`;
+}
+document.addEventListener("input", (e) => { if (e.target.id === "chSearch") fillChapters(); if (e.target.id === "payQ") { S.payQ = e.target.value; fillPayments(); } });
+
+async function toggleDone(id){
+  const was = !!S.progress.completed[id];
+  try { await setDoc(doc(db,"progress",S.user.uid), { completed: { [id]: was ? deleteField() : true } }, { merge: true }); }
+  catch (e) { toast("Save nahi hua: " + (e.code || e.message)); }
+}
+function updateProgress(){
+  if (!S.profile) return;
+  const cls = viewClass(); let total = 0, done = 0;
+  if (hasAccess(cls)) subjectsFor(cls).forEach((s) => getChapters(cls, s).forEach((c) => { total++; if (S.progress.completed[c.id]) done++; }));
+  const p = total ? Math.round(done / total * 100) : 0;
+  $("progText").textContent = `${p}% (${done}/${total})`; $("progFill").style.width = p + "%";
+}
+
+/* =====================================================================
+   SOUND + SUCCESS EFFECT + FLOATING BUTTONS
+   ===================================================================== */
+let AC = null;
+function audio(){ try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); } catch (e) {} return AC; }
+["click","touchstart","keydown"].forEach((ev) => document.addEventListener(ev, () => audio(), { passive: true }));
+function tone(freq, t0, dur, type, vol){
+  const a = audio(); if (!a) return;
+  const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + t0;
+  o.type = type || "sine"; o.frequency.value = freq;
+  g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol || 0.18, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + dur + 0.05);
+}
+const sounds = {
+  success: () => [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, i * 0.11, 0.4, "triangle", 0.22)),
+  sent:    () => { tone(660, 0, 0.14, "sine", 0.2); tone(880, 0.12, 0.25, "sine", 0.2); },
+  alert:   () => [880, 1175, 880, 1175].forEach((f, i) => tone(f, i * 0.16, 0.15, "square", 0.1)),
+  tick:    () => tone(1200, 0, 0.06, "sine", 0.1)
+};
+function confetti(){
+  const w = document.createElement("div"); w.className = "confetti-wrap";
+  const cols = ["#e11d2e", "#f1cf7e", "#ffffff", "#b5121b", "#e3bb62", "#1e2a4a"];
+  for (let i = 0; i < 70; i++) {
+    const p = document.createElement("i");
+    p.style.cssText = `left:${Math.random()*100}%;background:${cols[i % cols.length]};width:${6+Math.random()*6}px;height:${10+Math.random()*8}px;animation-delay:${Math.random()*0.8}s;animation-duration:${2.2+Math.random()*1.8}s;transform:rotate(${Math.random()*360}deg)`;
+    w.appendChild(p);
+  }
+  document.body.appendChild(w); setTimeout(() => w.remove(), 5200);
+}
+function showSuccess(o){
+  closeModal(); const old = $("succ"); if (old) old.remove();
+  const el = document.createElement("div"); el.className = "succ"; el.id = "succ";
+  el.innerHTML = `<div class="succ-card"><svg class="tick" viewBox="0 0 52 52"><circle class="tc" cx="26" cy="26" r="24"/><path class="tp" d="M14 27 l8 8 l16 -17"/></svg><h3>${esc(o.title)}</h3><p class="muted">${esc(o.msg)}</p><button class="btn ok block" style="margin-top:18px" id="succBtn">${esc(o.btn || "Theek hai")}</button></div>`;
+  document.body.appendChild(el);
+  if (sounds[o.sound || "success"]) sounds[o.sound || "success"]();
+  if (o.celebrate !== false) confetti();
+  $("succBtn").onclick = () => { el.remove(); if (o.act) o.act(); };
+}
+function checkPurchaseEvents(){
+  if (S.isAdmin || !S.user) return;
+  Object.values(S.purch).forEach((p) => {
+    if (p.status !== "approved" && p.status !== "rejected") return;
+    const key = `kic_seen_${S.user.uid}_${p.cls}_${p.status}`;
+    let seen = false; try { seen = !!localStorage.getItem(key); } catch (e) {}
+    if (seen) return;
+    try { localStorage.setItem(key, "1"); } catch (e) {}
+    if (p.status === "approved") {
+      showSuccess({ title: "Payment Verified! 🎉", msg: `${CONFIG.batches[p.cls]?.name || "Batch"} unlock ho gaya. Ab Live Classes, Lectures aur Notes khul gaye hain.`, btn: "Batch kholein", act: () => switchTab("live") });
+    } else {
+      sounds.alert(); toast("❌ Payment verify nahi ho paayi. Sahi UTR ke saath dobara bhejein.");
+    }
+  });
+}
+function renderFabs(){
+  const el = $("fabs"); if (!el) return;
+  if (!S.profile) { el.innerHTML = ""; return; }
+  let h = "";
+  if (S.isAdmin) {
+    h += `<button class="fab live" data-act="fabGoLive">🔴 Go Live</button>`;
+    h += `<button class="fab" data-act="fabPay">💰 Payments${S.pending.length ? ` <span class="cnt">${S.pending.length}</span>` : ""}</button>`;
+  } else {
+    const lv = S.content.find((c) => c.type === "live" && liveStatus(c) === "LIVE");
+    if (lv) h += `<button class="fab live" data-act="play" data-id="${esc(lv.id)}">🔴 Live Now</button>`;
+    const wa = String(CONFIG.support?.whatsapp || "").replace(/\D/g, "");
+    if (wa) h += `<a class="fab wa" target="_blank" rel="noopener" href="https://wa.me/${wa}">💬 Help</a>`;
+  }
+  h += `<button class="fab round ${window.scrollY > 300 ? "" : "hide"}" id="fabTop" data-act="toTop" aria-label="Upar jaayein">↑</button>`;
+  el.innerHTML = h;
+}
+
+/* =====================================================================
+   MODALS + PLAYER
+   ===================================================================== */
+function openModal(html, wide, sticky){ $("modalRoot").innerHTML = `<div class="ov" data-act="ovClose" ${sticky ? 'data-sticky="1"' : ""}><div class="modal ${wide?"wide":""}" role="dialog">${html}</div></div>`; }
+function closeModal(){ stopPayTimer(); $("modalRoot").innerHTML = ""; }
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+
+function playMedia(title, url, fileUrl, isLive){
+  const id = url ? ytId(url) : "";
+  if (fileUrl) return openModal(`<h3>${esc(title)}</h3><div class="player"><video src="${esc(fileUrl)}" controls autoplay playsinline controlsList="nodownload"></video></div><div class="mfoot"><button class="btn ghost" data-act="closeModal">Close</button></div>`, true);
+  if (id) {
+    const chat = isLive ? `<iframe class="chat" title="Live chat" src="https://www.youtube.com/live_chat?v=${id}&embed_domain=${encodeURIComponent(location.hostname)}"></iframe>` : "";
+    return openModal(`<h3>${isLive ? `<span class="badge live">● LIVE</span> ` : ""}${esc(title)}</h3>
+      <div class="watch ${isLive ? "withchat" : ""}"><div class="player"><iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0&autoplay=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>${chat}</div>
+      <div class="mfoot"><a class="btn ghost" target="_blank" rel="noopener" href="${esc(url)}">YouTube par kholein</a><button class="btn" data-act="closeModal">Close</button></div>`, true);
+  }
+  window.open(safeUrl(url) || CONFIG.youtubeChannel, "_blank", "noopener,noreferrer");
+}
+
+function openNotes(id){
+  const ch = findChapter(id); if (!ch) return;
+  const attach = ch.fileUrl ? `<div class="box"><b>📎 ${esc(ch.fileName || "Notes file")}</b><br><a class="btn sm" style="margin-top:8px" target="_blank" rel="noopener noreferrer" href="${esc(ch.fileUrl)}">Open Notes</a></div>` : "";
+  openModal(`<h3>${esc(ch.title)}</h3><div class="box">${esc(ch.note)}</div>${attach}
+    <label class="field"><span>Aapke personal notes (account mein save honge)</span><textarea id="pNote" placeholder="Formulas, key points, doubts...">${esc(S.progress.notes[id] || "")}</textarea></label>
+    <div class="mfoot"><button class="btn ghost" data-act="closeModal">Close</button><button class="btn ok" data-act="saveNote" data-id="${esc(id)}">Save Note</button></div>`);
+}
+async function saveNote(id){
+  const v = $("pNote").value.trim();
+  try { await setDoc(doc(db,"progress",S.user.uid), { notes: { [id]: v ? v : deleteField() } }, { merge: true }); closeModal(); toast("Note save ho gaya."); }
+  catch (e) { toast("Save nahi hua: " + (e.code || e.message)); }
+}
+
+function openAccount(){
+  const p = S.profile;
+  openModal(`<h3>👤 My Account</h3>
+    <label class="field"><span>Name</span><input id="aName" value="${esc(p.name)}" maxlength="60"></label>
+    <div class="row2"><label class="field"><span>Mobile</span><input id="aPhone" value="${esc(p.phone)}" maxlength="10" inputmode="numeric"></label>
+    <label class="field"><span>Class</span><select id="aClass">${classes.map((c)=>`<option ${c===p.studentClass?"selected":""}>${c}</option>`).join("")}</select></label></div>
+    <label class="field"><span>Board</span><select id="aBoard">${["CBSE","UP Board","ICSE","State Board"].map((b)=>`<option ${b===p.board?"selected":""}>${b}</option>`).join("")}</select></label>
+    <div class="prow"><span>Email</span><span>${esc(p.email || S.user.email)}</span></div>
+    <div class="prow"><span>Batch status</span><span>${S.isAdmin ? "Admin (all access)" : hasAccess(p.studentClass) ? "Purchased ✓" : "Not purchased"}</span></div>
+    <div class="mfoot"><button class="btn ghost" data-act="closeModal">Close</button><button class="btn ok" data-act="saveProfile">Save</button><button class="btn danger" data-act="logout">Logout</button></div>`);
+}
+async function saveProfile(){
+  const name=$("aName").value.trim(), phone=$("aPhone").value.trim();
+  if (name.length < 2) return toast("Sahi naam likhein.");
+  if (phone && !/^[6-9]\d{9}$/.test(phone)) return toast("Sahi mobile number daalein.");
+  const upd = { name, phone, studentClass: $("aClass").value, board: $("aBoard").value };
+  try {
+    await updateDoc(doc(db,"users",S.user.uid), upd);
+    S.profile = { ...S.profile, ...upd };
+    S.subject = subjectsFor(viewClass())[0]; subscribeContent(); closeModal(); renderAll(); toast("Profile update ho gaya.");
+  } catch (e) { toast("Save nahi hua: " + (e.code || e.message)); }
+}
+
+/* =====================================================================
+   PURCHASE (UPI + admin approval)
+   ===================================================================== */
+let payTimer = null, payLeft = 0, payApp = "";
+function stopPayTimer(){ if (payTimer) { clearInterval(payTimer); payTimer = null; } }
+function tickPay(){
+  const fg = $("ringFg"); if (!fg) return stopPayTimer();
+  payLeft = Math.max(0, payLeft - 1);
+  const total = CONFIG.payTimerSec || 600;
+  fg.style.strokeDashoffset = String(119.4 * (1 - payLeft / total));
+  $("ringTxt").textContent = `${pad2(Math.floor(payLeft / 60))}:${pad2(payLeft % 60)}`;
+  if (payLeft === 60) { $("ring")?.classList.add("low"); toast("⏰ Sirf 1 minute bacha hai"); sounds.tick(); }
+  if (payLeft <= 0) { stopPayTimer(); $("qrExp").hidden = false; $("qrbox").classList.add("exp"); }
+}
+function openBuy(cls){
+  const b = CONFIG.batches[cls], p = S.purch[cls];
+  S.buyCls = cls; stopPayTimer();
+  if (p?.status === "approved") return openModal(`<h3>${esc(b.name)}</h3><div class="box">✅ Ye batch aapke account par unlock hai.</div><div class="mfoot"><button class="btn" data-act="closeModal">Theek hai</button></div>`);
+  if (p?.status === "pending") return openModal(`<h3>⏳ Verification Pending</h3><div class="box">Aapki payment request admin ke paas hai.\nApp: ${esc(p.method || "-")}\nUTR: ${esc(p.txnId || "-")}\n\nApprove hote hi batch unlock ho jayega aur yahin tick dikhega.</div><div class="mfoot"><button class="btn" data-act="closeModal">Theek hai</button></div>`);
+  payLeft = CONFIG.payTimerSec || 600; payApp = "";
+  const upiLink = `upi://pay?pa=${encodeURIComponent(CONFIG.upi.id)}&pn=${encodeURIComponent(CONFIG.upi.name)}&am=${Number(b.price).toFixed(2)}&cu=INR&tn=${encodeURIComponent("KIC Class " + cls)}`;
+  openModal(`<h3>💳 ${esc(b.name)}</h3>
+    ${p?.status === "rejected" ? `<div class="box" style="color:var(--danger)">Pichli payment verify nahi ho paayi. Sahi UTR ke saath dobara bhejein.</div>` : ""}
+    <div class="paytop">
+      <div><div class="muted">Payable Amount</div><div class="amt">${rupees(b.price)}</div><div class="muted">Class ${esc(cls)} • ${esc(b.validity)}</div></div>
+      <div class="ring" id="ring"><svg viewBox="0 0 44 44"><circle class="rbg" cx="22" cy="22" r="19"/><circle class="rfg" id="ringFg" cx="22" cy="22" r="19"/></svg><b id="ringTxt">${pad2(Math.floor(payLeft/60))}:${pad2(payLeft%60)}</b></div>
+    </div>
+    <div class="qrbox" id="qrbox">
+      <img src="${QR_IMG}" alt="Payment QR">
+      <div class="qrname">${esc(CONFIG.upi.name)}</div>
+      <div class="muted">UPI: ${esc(CONFIG.upi.id)}</div>
+      <div class="expired" id="qrExp" hidden><div>⏰ QR ka time khatam</div><button type="button" class="btn sm" data-act="reopenBuy">Naya QR kholein</button></div>
+    </div>
+    <p class="muted" style="text-align:center;margin-bottom:10px">QR scan karke <b>exactly ${rupees(b.price)}</b> bhejein. Is QR mein amount nahi bhara hota, khud daalna hoga.</p>
+    <a class="btn gold block" style="margin-bottom:16px" href="${esc(upiLink)}">📱 UPI app mein kholein (amount bhara hua)</a>
+    <form id="upiForm">
+      <div class="field"><span>1. Kis app se payment kiya?</span><div class="chips">${(CONFIG.payApps || []).map((a) => `<button type="button" class="chip" data-act="payApp" data-app="${esc(a)}">${esc(a)}</button>`).join("")}</div></div>
+      <label class="field"><span>2. UTR / Transaction ID (12 digit)</span><input id="utr" inputmode="text" autocomplete="off" maxlength="22" required placeholder="e.g. 412345678901"></label>
+      <p class="muted">Payment ho chuka hai par time khatam ho gaya? Tab bhi UTR bhej sakte hain.</p>
+      <div class="mfoot"><button type="button" class="btn ghost" data-act="closeModal">Cancel</button><button type="submit" class="btn ok" id="utrBtn">✅ Payment Submit karein</button></div>
+    </form>`, false, true);
+  payTimer = setInterval(tickPay, 1000);
+}
+async function submitUpi(){
+  const cls = S.buyCls, utr = $("utr").value.trim();
+  if (!payApp) return toast("Pehle chunein: kis app se payment kiya?");
+  if (!/^[A-Za-z0-9]{8,22}$/.test(utr)) return toast("Sahi UTR / Transaction ID daalein.");
+  const b = $("utrBtn"); b.disabled = true;
+  const id = `${S.user.uid}_${cls}`, r = doc(db,"purchases",id), existing = S.purch[cls];
+  try {
+    if (existing?.status === "rejected") await updateDoc(r, { status: "pending", txnId: utr, method: payApp });
+    else await setDoc(r, { uid: S.user.uid, cls, status: "pending", method: payApp, txnId: utr, name: S.profile.name, email: S.user.email, createdAt: serverTimestamp() });
+    stopPayTimer();
+    showSuccess({ title: "Request bhej di gayi ✓", msg: "Admin ko aapki payment request turant mil gayi hai. Verify hote hi batch khul jayega aur yahin tick ke saath dikh jayega.", btn: "Theek hai", celebrate: false, sound: "sent" });
+  } catch (e) { toast("Submit nahi hua: " + (e.code || e.message)); b.disabled = false; }
+}
+
+/* =====================================================================
+   ADMIN
+   ===================================================================== */
+function renderAdmin(){
+  if (!S.isAdmin) { $("view").innerHTML = ""; return; }
+  const cls = viewClass();
+  const subs = [["live","🔴 Go Live"],["add","➕ Add Content"],["pay",`💰 Payments${S.pending.length?` (${S.pending.length})`:""}`],["stu","🎓 Students"]];
+  $("view").innerHTML = `<div class="tabs" style="margin-bottom:16px">${subs.map(([k,l]) => `<button class="${S.adminSub===k?"active":""}" data-act="adminSub" data-k="${k}">${l}</button>`).join("")}</div><div id="adminBody"></div>`;
+
+  if (S.adminSub === "live") {
+    $("adminBody").innerHTML = `
+      <div class="panel golive">
+        <h3>🔴 Go Live (Class ${esc(cls)})</h3>
+        <p class="muted">Upar "View: Class" se class chunein. Go Live dabate hi us class ke sab students ko <b>LIVE NOW</b> dikhega.</p>
+        <div class="steps">
+          <div><i>1</i><span>Phone mein <b>YouTube app → ➕ → Go Live</b> se apni live stream shuru karein (ya neeche wala button dabayein).</span></div>
+          <div><i>2</i><span>Live ka <b>link copy</b> karke yahan paste karein.</span></div>
+          <div><i>3</i><span>Subject aur topic bharkar <b>GO LIVE NOW</b> dabayein. Class turant live ho jayegi aur video YouTube par bhi chalta rahega.</span></div>
+        </div>
+        <a class="btn ghost sm" style="margin-bottom:14px" target="_blank" rel="noopener" href="https://studio.youtube.com">▶ YouTube Live kholein</a>
+        <form id="goLiveForm">
+          <div class="fgrid">
+            <label class="field"><span>Subject</span><select id="gSubject">${subjectsFor(cls).map((s)=>`<option>${esc(s)}</option>`).join("")}</select></label>
+            <label class="field"><span>Topic / Chapter</span><input id="gTitle" required maxlength="140" placeholder="e.g. Trigonometry Important Questions"></label>
+            <label class="field"><span>YouTube Live ka link</span><input type="url" id="gUrl" required placeholder="https://youtube.com/live/... ya youtu.be/..."></label>
+          </div>
+          <button class="btn live big" type="submit" id="gBtn">🔴 GO LIVE NOW</button>
+        </form>
+      </div>
+      <div class="panel"><h3>Abhi chal rahi live classes</h3><div id="liveNowList"></div></div>`;
+    fillLiveNowList();
+  } else if (S.adminSub === "add") {
+    $("adminBody").innerHTML = `<div class="panel"><h3>Content add karein (Class ${esc(cls)})</h3>
+      <p class="muted" style="margin-bottom:12px">Pehle se schedule ki hui class, recorded lecture ya chapter notes yahan se daalein. Video ke liye YouTube (unlisted) link best hai.</p>
+      <form id="contentForm" data-type="live">
+        <div class="fgrid">
+          <label class="field"><span>Kya add karna hai?</span><select id="cType"><option value="live">📅 Scheduled Live Class</option><option value="recorded">🎥 Recorded Lecture</option><option value="chapter">📚 Chapter + Notes</option></select></label>
+          <label class="field"><span>Subject</span><select id="cSubject">${subjectsFor(cls).map((s)=>`<option>${esc(s)}</option>`).join("")}</select></label>
+          <label class="field"><span id="cTitleLbl">Topic</span><input id="cTitle" required maxlength="140"></label>
+          <label class="field fld" data-t="live"><span>Date</span><input type="date" id="cDate" value="${todayISO()}"></label>
+          <label class="field fld" data-t="live"><span>Start time</span><input type="time" id="cStart" value="18:00"></label>
+          <label class="field fld" data-t="live"><span>End time</span><input type="time" id="cEnd" value="19:00"></label>
+          <label class="field fld" data-t="live"><span>Repeat</span><select id="cRepeat"><option value="">Sirf ek baar</option><option value="daily">Roz isi time par</option></select></label>
+          <label class="field fld" data-t="recorded"><span>Duration (e.g. 25m)</span><input id="cDuration" maxlength="20"></label>
+          <label class="field fld" data-t="recorded"><span>Date</span><input type="date" id="cDate2" value="${todayISO()}"></label>
+          <label class="field fld" data-t="chapter"><span>Notes text</span><textarea id="cNote" maxlength="1500" style="min-height:70px"></textarea></label>
+          <label class="field"><span>YouTube / Video link</span><input type="url" id="cUrl" placeholder="https://youtube.com/..."></label>
+          <label class="field fld" data-t="chapter"><span>Notes PDF/Image ka link (Google Drive etc.)</span><input type="url" id="cNoteUrl" placeholder="https://drive.google.com/..."></label>
+        </div>
+        <button class="btn" type="submit" id="cBtn">💾 Save</button>
+      </form></div>`;
+    syncFormType();
+  } else if (S.adminSub === "pay") {
+    $("adminBody").innerHTML = `<div class="stats" id="payStats"></div>
+      <div class="controls"><div class="tabs" id="payFilters"></div>
+        <div style="display:flex;gap:8px;flex:1;justify-content:flex-end;min-width:240px"><input id="payQ" placeholder="🔍 Naam / mobile / UTR..." value="${esc(S.payQ)}"><button class="btn ghost sm" data-act="csv">⬇ CSV</button></div></div>
+      <div class="pgrid" id="payGrid"></div>`;
+    fillPayments();
+  }
+  else { $("adminBody").innerHTML = `<div class="panel"><h3>Students</h3><div class="tbl" id="stuList"><div class="muted">Loading...</div></div></div>`; fillStudents(); }
+}
+function syncFormType(){
+  const f = $("contentForm"); if (!f) return;
+  const t = $("cType").value; f.dataset.type = t;
+  $("cTitleLbl").textContent = t === "live" ? "Topic" : t === "recorded" ? "Lecture title" : "Chapter name";
+}
+
+/* ---------- GO LIVE ---------- */
+function fillLiveNowList(){
+  const el = $("liveNowList"); if (!el) return;
+  const list = S.content.filter((c) => c.instant && c.liveState === "live");
+  el.innerHTML = list.length ? list.map((c) => `<div class="between" style="padding:10px 0;border-bottom:1px solid var(--border);gap:12px;flex-wrap:wrap">
+      <div><span class="badge live">● LIVE</span> <b>${esc(c.subject)}</b><div class="muted">${esc(c.title)}</div></div>
+      <div style="display:flex;gap:8px"><button class="btn ghost sm" data-act="play" data-id="${esc(c.id)}">👁 Dekhein</button><button class="btn danger sm" data-act="endLive" data-id="${esc(c.id)}">⏹ End Live</button></div></div>`).join("")
+    : `<div class="muted">Abhi koi live class nahi chal rahi.</div>`;
+}
+async function goLive(){
+  const cls = viewClass(), url = safeUrl($("gUrl").value), title = $("gTitle").value.trim(), subject = $("gSubject").value;
+  if (!title) return toast("Topic likhein.");
+  if (!url || !ytId(url)) return toast("Sahi YouTube live link daalein.");
+  const b = $("gBtn"); b.disabled = true; b.textContent = "Going live...";
+  try {
+    await addDoc(collection(db,"content"), {
+      type: "live", instant: true, liveState: "live", cls, subject, title, url,
+      date: todayISO(), start: nowHM(), end: "23:59", startedMs: Date.now(),
+      createdAt: serverTimestamp(), createdBy: S.user.uid
+    });
+    $("goLiveForm").reset(); toast("🔴 Aap LIVE ho gaye! Students ko dikh raha hai.");
+  } catch (e) { toast("Go Live nahi hua: " + (e.code || e.message)); }
+  finally { b.disabled = false; b.textContent = "🔴 GO LIVE NOW"; }
+}
+async function endLive(id){
+  const c = S.content.find((x) => x.id === id); if (!c || !confirm("Live khatam karni hai? Ye recording ban kar Recorded Lectures mein chali jayegi.")) return;
+  const mins = Math.max(1, Math.round((Date.now() - (c.startedMs || Date.now())) / 60000));
+  const duration = mins >= 60 ? `${Math.floor(mins/60)}h ${mins%60}m` : `${mins}m`;
+  try {
+    await updateDoc(doc(db,"content",id), { type: "recorded", liveState: "ended", duration, date: todayISO(), endedMs: Date.now() });
+    toast("Live khatam. Recording ab Recorded Lectures mein hai.");
+  } catch (e) { toast("Fail: " + (e.code || e.message)); }
+}
+
+/* ---------- Payments / Students ---------- */
+function fmtDT(ms){
+  if (!ms) return "-";
+  const d = new Date(ms);
+  return `${pad2(d.getDate())} ${MONTHS[d.getMonth()]}, ${fmt12(pad2(d.getHours()) + ":" + pad2(d.getMinutes()))}`;
+}
+function payRows(){
+  const q = (S.payQ || "").trim().toLowerCase();
+  const seen = {};
+  S.allPurch.forEach((p) => { if (p.txnId && p.method !== "Admin") { const k = String(p.txnId).toLowerCase(); seen[k] = (seen[k] || 0) + 1; } });
+  return S.allPurch.map((p) => {
+    const u = S.users[p.uid] || {};
+    return { ...p, phone: u.phone || "", sname: p.name || u.name || "-", amount: p.method === "Admin" ? 0 : (CONFIG.batches[p.cls]?.price || 0),
+      dup: !!(p.txnId && p.method !== "Admin" && seen[String(p.txnId).toLowerCase()] > 1) };
+  })
+  .filter((p) => S.payFilter === "all" || p.status === S.payFilter)
+  .filter((p) => !q || [p.sname, p.email, p.phone, p.txnId, p.method].join(" ").toLowerCase().includes(q))
+  .sort((a, b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
+}
+function fillPayments(){
+  const grid = $("payGrid"); if (!grid) return;
+  const all = S.allPurch;
+  const paid = all.filter((p) => p.status === "approved" && p.method !== "Admin");
+  const total = paid.reduce((n, p) => n + (CONFIG.batches[p.cls]?.price || 0), 0);
+  $("payStats").innerHTML = `<div class="stat"><b>${rupees(total)}</b><span>Total Collection</span></div><div class="stat"><b>${S.pending.length}</b><span>Pending Requests</span></div><div class="stat"><b>${paid.length}</b><span>Paid Students</span></div><div class="stat"><b>${all.filter((p) => p.status === "rejected").length}</b><span>Rejected</span></div>`;
+  $("payFilters").innerHTML = [["all","Sab"],["pending","⏳ Pending"],["approved","✅ Approved"],["rejected","❌ Rejected"]]
+    .map(([k, l]) => `<button class="${S.payFilter === k ? "active" : ""}" data-act="payFilter" data-f="${k}">${l}</button>`).join("");
+  const rows = payRows();
+  grid.innerHTML = rows.length ? rows.map((p) => {
+    const st = p.status === "approved" ? `<span class="badge ok">✅ PAID</span>` : p.status === "rejected" ? `<span class="badge bad">❌ REJECTED</span>` : `<span class="badge warn">⏳ PENDING</span>`;
+    const ph = String(p.phone || "").replace(/\D/g, "");
+    const acts = (p.status === "pending" ? `<button class="btn ok sm" data-act="approve" data-id="${esc(p.id)}">✔ Approve</button><button class="btn danger sm" data-act="reject" data-id="${esc(p.id)}">✖ Reject</button>`
+      : p.status === "rejected" ? `<button class="btn ok sm" data-act="approve" data-id="${esc(p.id)}">✔ Approve karein</button>` : "")
+      + (ph ? `<a class="btn ghost sm" href="tel:${esc(ph)}">📞 Call</a><a class="btn ghost sm" target="_blank" rel="noopener" href="https://wa.me/91${esc(ph)}">💬 WhatsApp</a>` : "");
+    return `<div class="pcard ${esc(p.status)}">
+      <div class="between" style="margin-bottom:8px"><div><b style="font-size:16px">${esc(p.sname)}</b><div class="muted">${esc(p.email || "")}</div></div>${st}</div>
+      <div class="prow"><span>📞 Contact</span><span>${ph ? `<a href="tel:${esc(ph)}">${esc(ph)}</a>` : "-"}</span></div>
+      <div class="prow"><span>📦 Batch</span><span>Class ${esc(p.cls)} • ${esc(CONFIG.batches[p.cls]?.name || "")}</span></div>
+      <div class="prow"><span>💰 Amount</span><span>${p.method === "Admin" ? "Manual unlock" : rupees(p.amount)}</span></div>
+      <div class="prow"><span>📲 Paid via</span><span>${esc(p.method || "-")}</span></div>
+      <div class="prow"><span>🔢 UTR</span><span>${esc(p.txnId || "-")}${p.dup ? ` <span class="badge warn">⚠ Duplicate UTR</span>` : ""}</span></div>
+      <div class="prow"><span>🕒 Time</span><span>${esc(fmtDT(p.createdAt?.toMillis?.()))}</span></div>
+      ${acts ? `<div class="acts">${acts}</div>` : ""}</div>`;
+  }).join("") : `<div class="empty">Koi payment record nahi mila.</div>`;
+}
+function exportCsv(){
+  const rows = payRows();
+  const q = (v) => { let t = String(v ?? ""); if (/^[=+\-@]/.test(t)) t = "'" + t; return `"${t.replace(/"/g, '""')}"`; };
+  const head = ["Date","Student","Email","Contact","Class","Batch","Amount","Paid Via","UTR","Status"];
+  const lines = [head.map(q).join(",")].concat(rows.map((p) => [fmtDT(p.createdAt?.toMillis?.()), p.sname, p.email || "", p.phone, p.cls, CONFIG.batches[p.cls]?.name || "", p.amount, p.method || "", p.txnId || "", p.status].map(q).join(",")));
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["\ufeff" + lines.join("\n")], { type: "text/csv;charset=utf-8" }));
+  a.download = `kic-payments-${todayISO()}.csv`; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+}
+async function setPurchase(id, status){
+  try { await updateDoc(doc(db,"purchases",id), { status, ...(status === "approved" ? { approvedAt: serverTimestamp() } : {}) }); if (status === "approved") sounds.success(); toast(status === "approved" ? "Approved ✓ Student ka batch khul gaya." : "Rejected"); }
+  catch (e) { toast("Fail: " + (e.code || e.message)); }
+}
+async function fillStudents(){
+  try {
+    const [us, ps] = await Promise.all([getDocs(collection(db,"users")), getDocs(collection(db,"purchases"))]);
+    const pm = {}; ps.forEach((d) => { pm[d.id] = d.data(); });
+    const rows = us.docs.map((d) => ({ uid: d.id, ...d.data() })).sort((a,b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
+    $("stuList").innerHTML = rows.length ? `<table><tr><th>Name</th><th>Contact</th><th>Class</th><th>Batch</th><th></th></tr>${rows.map((u) => {
+      const p = pm[`${u.uid}_${u.studentClass}`], ok = p?.status === "approved";
+      return `<tr><td><b>${esc(u.name)}</b><br><span class="muted">${esc(u.email||"")}</span></td><td>${esc(u.phone||"-")}</td><td>${esc(u.studentClass)} • ${esc(u.board)}</td>
+        <td>${ok ? `<span class="badge ok">Unlocked</span>` : p ? `<span class="badge warn">${esc(p.status)}</span>` : `<span class="badge grey">No</span>`}</td>
+        <td>${ok ? `<button class="btn danger sm" data-act="revoke" data-uid="${esc(u.uid)}" data-cls="${esc(u.studentClass)}">Lock</button>` : `<button class="btn ok sm" data-act="grant" data-uid="${esc(u.uid)}" data-cls="${esc(u.studentClass)}" data-name="${esc(u.name)}" data-email="${esc(u.email||"")}">Unlock</button>`}</td></tr>`;
+    }).join("")}</table>` : `<div class="muted">Abhi koi student nahi.</div>`;
+  } catch (e) { $("stuList").innerHTML = `<div class="muted">Load nahi hua: ${esc(e.code || e.message)}</div>`; }
+}
+async function grant(d){
+  try { await setDoc(doc(db,"purchases",`${d.uid}_${d.cls}`), { uid: d.uid, cls: d.cls, status: "approved", method: "Admin", txnId: "manual", name: d.name, email: d.email, createdAt: serverTimestamp() }); toast("Unlock ho gaya."); fillStudents(); }
+  catch (e) { toast("Fail: " + (e.code || e.message)); }
+}
+async function revoke(d){
+  if (!confirm("Is student ka batch lock karna hai?")) return;
+  try { await deleteDoc(doc(db,"purchases",`${d.uid}_${d.cls}`)); toast("Lock ho gaya."); fillStudents(); }
+  catch (e) { toast("Fail: " + (e.code || e.message)); }
+}
+
+async function saveContent(){
+  const cls = viewClass(), type = $("cType").value, title = $("cTitle").value.trim(), subject = $("cSubject").value;
+  const url = $("cUrl").value.trim();
+  if (!title) return;
+  if (url && !safeUrl(url)) return toast("Sirf http/https link allowed hai.");
+  const data = { type, cls, subject, title, url: safeUrl(url), createdAt: serverTimestamp(), createdBy: S.user.uid };
+  if (type === "live") {
+    data.date = $("cDate").value; data.start = $("cStart").value; data.end = $("cEnd").value; data.repeat = $("cRepeat").value;
+    if (!data.date || !data.start || !data.end) return toast("Date aur time bharein.");
+    if (toMin(data.end) <= toMin(data.start)) return toast("End time start ke baad hona chahiye.");
+  } else if (type === "recorded") { data.duration = $("cDuration").value.trim() || "45m"; data.date = $("cDate2").value || todayISO(); }
+  else { data.note = $("cNote").value.trim(); const nu = $("cNoteUrl").value.trim(); if (nu) { if (!safeUrl(nu)) return toast("Notes link sahi nahi hai."); data.fileUrl = safeUrl(nu); data.fileName = "Notes"; } }
+  const btn = $("cBtn"); btn.disabled = true;
+  try {
+    await addDoc(collection(db,"content"), data);
+    $("contentForm").reset(); $("cDate").value = todayISO(); $("cDate2").value = todayISO(); $("cType").value = type; syncFormType();
+    toast("Save ho gaya ✓");
+  } catch (e) { toast("Save nahi hua: " + (e.code || e.message)); }
+  finally { btn.disabled = false; }
+}
+async function delContent(id){
+  if (!confirm("Ye delete karna hai?")) return;
+  try { await deleteDoc(doc(db,"content",id)); toast("Delete ho gaya."); }
+  catch (e) { toast("Fail: " + (e.code || e.message)); }
+}
+
+/* =====================================================================
+   EVENTS
+   ===================================================================== */
+const ACT = {
+  authTab: (d) => authTab(d.mode),
+  forgot, theme: () => { const dk = !document.body.classList.contains("dark"); localStorage.setItem("kic_theme", dk ? "dark" : "light"); applyTheme(dk); },
+  account: openAccount, closeModal, ovClose: () => {},
+  logout: async () => { closeModal(); await signOut(auth); },
+  tab: (d) => switchTab(d.tab),
+  openBatch: (d) => { if (S.isAdmin) { S.adminCls = d.cls; $("adminCls").value = d.cls; subscribeContent(); } switchTab("live"); renderAll(); },
+  buy: (d) => openBuy(d.cls),
+  subject: (d) => { S.subject = d.s; fillChapters(); },
+  play: (d) => { const c = S.content.find((x) => x.id === d.id); if (c) playMedia(c.title, c.url, c.fileUrl, c.type === "live" && liveStatus(c) === "LIVE"); },
+  chVideo: (d) => { const c = findChapter(d.id); if (c) playMedia(c.title, c.url, c.videoFileUrl, false); },
+  notes: (d) => openNotes(d.id), saveNote: (d) => saveNote(d.id), done: (d) => toggleDone(d.id),
+  saveProfile, adminSub: (d) => { S.adminSub = d.k; renderAdmin(); renderFabs(); },
+  approve: (d) => setPurchase(d.id, "approved"), reject: (d) => setPurchase(d.id, "rejected"),
+  grant, revoke, delContent: (d) => delContent(d.id), endLive: (d) => endLive(d.id),
+  payApp: (d) => { payApp = d.app; document.querySelectorAll(".chip").forEach((c) => c.classList.toggle("sel", c.dataset.app === payApp)); },
+  reopenBuy: () => openBuy(S.buyCls),
+  payFilter: (d) => { S.payFilter = d.f; fillPayments(); },
+  csv: exportCsv,
+  fabGoLive: () => { S.adminSub = "live"; switchTab("admin"); },
+  fabPay: () => { S.adminSub = "pay"; switchTab("admin"); },
+  toTop: () => window.scrollTo({ top: 0, behavior: "smooth" })
+};
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("[data-act]"); if (!t) return;
+  if (t.dataset.act === "ovClose") { if (e.target === t && !t.dataset.sticky) closeModal(); return; }
+  ACT[t.dataset.act]?.(t.dataset);
+});
+document.addEventListener("submit", (e) => {
+  if (e.target.id === "contentForm") { e.preventDefault(); saveContent(); }
+  if (e.target.id === "upiForm") { e.preventDefault(); submitUpi(); }
+  if (e.target.id === "goLiveForm") { e.preventDefault(); goLive(); }
+});
+document.addEventListener("change", (e) => {
+  if (e.target.id === "cType") syncFormType();
+  if (e.target.id === "adminCls") { S.adminCls = e.target.value; S.subject = subjectsFor(S.adminCls)[0]; subscribeContent(); renderAll(); }
+});
+setInterval(() => { if (S.tab === "live") fillLive(); fillBanner(); renderFabs(); }, 60000);
+window.addEventListener("scroll", () => { const t = $("fabTop"); if (t) t.classList.toggle("hide", window.scrollY < 300); }, { passive: true });
+// UPI app se wapas aane par UTR bharne ki yaad dilao
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && payTimer && $("utr")) { toast("Payment ho gaya? UTR daalkar Submit dabayein."); $("utr").focus(); }
+});
+</script>
+</body>
+</html>
