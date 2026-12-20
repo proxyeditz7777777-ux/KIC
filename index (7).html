@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#b5121b" />
+<title>KIC - Knowledge Imparting Classes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbf6f3;--surface:#ffffff;--surface2:#fdf8f5;--text:#1c1a2e;--muted:#6f6670;--border:#eddfd8;
+  --primary:#b5121b;--primary2:#e11d2e;--primary-soft:#fdecee;--gold:#c9a24b;--gold-soft:#fbf3dd;--navy:#1e2a4a;
+  --ok:#15803d;--ok-soft:#ecfdf3;--danger:#b91c1c;--danger-soft:#fef2f2;--warn:#b45309;--warn-soft:#fffbeb;--live:#e11d2e;
+  --shadow:0 1px 2px rgba(60,20,20,.05),0 10px 30px rgba(120,20,30,.08);--r:18px;
+  --serif:'Playfair Display',Georgia,'Times New Roman',serif;--sans:'Poppins','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;
+}
+body.dark{
+  --bg:#0c0708;--surface:#181011;--surface2:#120b0c;--text:#f8efe9;--muted:#b6a59d;--border:#3a2427;
+  --primary:#ef4455;--primary2:#ff6b78;--primary-soft:#2b1216;--gold:#e3bb62;--gold-soft:#2a2210;--navy:#8fa3d8;
+  --ok:#4ade80;--ok-soft:#0d2616;--danger:#f87171;--danger-soft:#3a1212;--warn:#fbbf24;--warn-soft:#33260a;
+  --shadow:0 12px 32px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);min-height:100vh;line-height:1.5;transition:background .25s,color .25s}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--primary)}
+h1,h2,h3{font-family:var(--serif)}
+
+/* ---------- logo ---------- */
+.logo{display:inline-grid;place-items:center;width:var(--s,46px);height:var(--s,46px);border-radius:50%;background:#fff;border:2px solid var(--gold);overflow:hidden;flex:none;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.logo img{width:100%;height:100%;object-fit:cover}
+.logo .fb{display:none;width:100%;height:100%;place-items:center;font-family:var(--serif);font-weight:900;color:#b5121b;font-size:calc(var(--s,46px)*.34);letter-spacing:1px;background:radial-gradient(circle,#fff,#fbe9c8)}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1.5px solid transparent;border-radius:13px;padding:11px 18px;font-weight:600;font-size:14px;background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;transition:.18s;text-decoration:none;box-shadow:0 6px 16px color-mix(in srgb,var(--primary) 28%,transparent)}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.07)}
+.btn:disabled{opacity:.6;cursor:wait;transform:none}
+.btn.ghost{background:var(--surface);color:var(--text);border-color:var(--border);box-shadow:none}
+.btn.ok{background:var(--ok);box-shadow:none;color:#fff}
+body.dark .btn.ok{color:#05250f}
+.btn.danger{background:var(--danger-soft);color:var(--danger);border-color:var(--danger);box-shadow:none}
+.btn.gold{background:linear-gradient(135deg,#b98a2c,#e3bb62);color:#2a1d00;box-shadow:none}
+.btn.navy{background:var(--navy);color:#fff;box-shadow:none}
+body.dark .btn.navy{color:#0b1226}
+.btn.live{background:linear-gradient(135deg,#c1121f,#ff3b47)}
+.btn.sm{padding:7px 13px;font-size:12.5px;border-radius:10px}
+.btn.big{padding:16px 22px;font-size:17px;border-radius:16px;width:100%}
+.btn.block{width:100%}
+
+/* ---------- inputs ---------- */
+.field{display:block;margin-bottom:13px}
+.field>span{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:5px}
+input,select,textarea{width:100%;padding:11px 13px;border:1.5px solid var(--border);border-radius:12px;background:var(--surface2);outline:none;font-size:14.5px}
+input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 16%,transparent)}
+textarea{min-height:90px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* ---------- auth ---------- */
+.auth{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr}
+.auth-hero{position:relative;background:radial-gradient(circle at 20% 15%,#d7192a,transparent 55%),linear-gradient(150deg,#7a0a12,#b5121b 60%,#8f0d14);color:#fff;padding:56px;display:flex;flex-direction:column;justify-content:center;gap:20px;overflow:hidden}
+.auth-hero::after{content:"";position:absolute;right:-120px;bottom:-120px;width:380px;height:380px;border-radius:50%;border:2px solid rgba(227,187,98,.35);box-shadow:0 0 0 40px rgba(227,187,98,.07),0 0 0 80px rgba(227,187,98,.04)}
+.auth-hero h1{font-size:46px;line-height:1.1;font-weight:900}
+.auth-hero .gold{color:#f1cf7e}
+.auth-hero p{font-size:17px;opacity:.92;max-width:470px}
+.auth-hero ul{list-style:none;display:grid;gap:10px;font-size:15.5px}
+.auth-side{display:flex;align-items:center;justify-content:center;padding:26px}
+.auth-card{width:100%;max-width:430px;background:var(--surface);padding:28px;border-radius:24px;box-shadow:var(--shadow);border:1px solid var(--border);border-top:4px solid var(--primary)}
+.auth-card .lg{display:flex;justify-content:center;margin-bottom:10px}
+.auth-card h2{font-size:24px;margin-bottom:2px;text-align:center}
+.auth-card .sub{color:var(--muted);font-size:13.5px;margin-bottom:16px;text-align:center}
+.seg{display:flex;gap:6px;background:var(--surface2);padding:5px;border-radius:13px;border:1px solid var(--border);margin-bottom:16px}
+.seg button{flex:1;border:none;background:transparent;padding:9px;border-radius:10px;font-weight:600;font-size:13.5px;color:var(--muted)}
+.seg button.active{background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff}
+.msg{min-height:20px;margin-top:10px;font-size:13px;font-weight:600;color:var(--danger);text-align:center}
+.msg.ok{color:var(--ok)}
+.linkbtn{background:none;border:none;color:var(--primary);font-weight:600;font-size:13px;margin-top:10px;width:100%}
+
+/* ---------- shell ---------- */
+.app{display:grid;grid-template-columns:268px 1fr;min-height:100vh}
+.side{position:sticky;top:0;height:100vh;background:var(--surface);border-right:1px solid var(--border);padding:22px 16px;display:flex;flex-direction:column;gap:6px}
+.brand{display:flex;align-items:center;gap:11px;padding:0 6px 16px;border-bottom:1px solid var(--border);margin-bottom:10px}
+.brand b{font-family:var(--serif);font-size:23px;font-weight:900;color:var(--primary);letter-spacing:1px;line-height:1}
+.brand small{display:block;font-family:var(--sans);font-size:9.5px;letter-spacing:.9px;color:var(--muted);font-weight:600;margin-top:3px;text-transform:uppercase}
+.nav-btn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:none;background:transparent;padding:12px 14px;border-radius:13px;font-weight:600;font-size:14.5px;color:var(--muted)}
+.nav-btn:hover{background:var(--surface2);color:var(--text)}
+.nav-btn.active{background:var(--primary-soft);color:var(--primary);box-shadow:inset 3px 0 0 var(--primary)}
+.nav-btn .ic{font-size:18px;width:24px;text-align:center}
+.side-foot{margin-top:auto;display:grid;gap:8px}
+.top{display:none}
+.bottom{display:none}
+.main{padding:26px 30px 60px;max-width:1220px;width:100%}
+.hero{position:relative;background:radial-gradient(circle at 90% 10%,rgba(241,207,126,.35),transparent 45%),linear-gradient(120deg,#8f0d14,#c8102e 70%,#e11d2e);color:#fff;border-radius:24px;padding:24px 28px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center;margin-bottom:20px;box-shadow:var(--shadow);border-bottom:4px solid var(--gold)}
+body.dark .hero{background:radial-gradient(circle at 90% 10%,rgba(227,187,98,.22),transparent 45%),linear-gradient(120deg,#4a070c,#8a0f1c 70%,#b5121b)}
+.hero h2{font-size:26px;font-weight:800}
+.hero p{opacity:.9;font-size:14px;margin-top:3px}
+.hero select{background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.4);margin-top:10px;width:auto;padding:8px 12px}
+.hero select option{color:#111}
+.prog{min-width:230px;background:rgba(255,255,255,.16);padding:13px 16px;border-radius:15px;backdrop-filter:blur(4px)}
+.prog .l{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:7px}
+.prog .bar{height:10px;border-radius:99px;background:rgba(255,255,255,.28);overflow:hidden}
+.prog .bar i{display:block;height:100%;background:linear-gradient(90deg,#f1cf7e,#fff3c9);width:0;transition:width .4s}
+.pill-admin{background:var(--gold);color:#2a1d00;font-size:10.5px;padding:3px 9px;border-radius:99px;font-weight:800;margin-left:6px}
+.live-banner{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--danger-soft);border:1.5px solid var(--live);border-radius:16px;padding:12px 16px;margin-bottom:18px;animation:glow 2s infinite}
+.live-banner b{flex:1;min-width:160px}
+@keyframes glow{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--live) 18%,transparent)}}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.card{position:relative;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow);transition:.2s}
+.card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--primary) 45%,var(--border))}
+.card.done{border-color:var(--ok);background:var(--ok-soft)}
+.card.islive{border-color:var(--live);background:var(--danger-soft)}
+.card.ended{opacity:.78}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:4px 11px;border-radius:999px;background:var(--primary-soft);color:var(--primary);text-transform:uppercase;letter-spacing:.4px}
+.badge.ok{background:var(--ok);color:#fff}
+body.dark .badge.ok{color:#05250f}
+.badge.live{background:var(--live);color:#fff;animation:pulse 1.4s infinite}
+.badge.grey{background:var(--surface2);color:var(--muted);border:1px solid var(--border)}
+.badge.warn{background:var(--warn-soft);color:var(--warn)}
+.badge.gold{background:var(--gold-soft);color:var(--gold);border:1px solid var(--gold)}
+@keyframes pulse{50%{opacity:.65}}
+.card h3{font-size:18px}
+.muted{color:var(--muted);font-size:13px}
+.price{font-family:var(--serif);font-size:30px;font-weight:800;color:var(--primary)}
+.feat{list-style:none;font-size:13.5px;color:var(--muted);display:grid;gap:5px}
+.between{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.actions .btn{flex:1}
+.lock{text-align:center;padding:46px 20px;background:var(--surface);border:2px dashed var(--primary);border-radius:22px}
+.lock .e{font-size:52px}
+.lock h3{font-size:23px;margin:8px 0}
+.lock p{color:var(--muted);max-width:460px;margin:0 auto 16px;font-size:14px}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:34px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{white-space:nowrap;border:1.5px solid var(--border);background:var(--surface);padding:9px 17px;border-radius:99px;font-weight:600;font-size:13.5px;color:var(--text)}
+.tabs button.active{background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;border-color:transparent}
+.controls{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+.controls input{max-width:260px}
+.panel{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r);padding:22px;margin-bottom:18px;box-shadow:var(--shadow)}
+.panel h3{margin-bottom:12px;color:var(--primary);font-size:19px}
+.panel.golive{border-color:var(--live);background:linear-gradient(180deg,var(--danger-soft),var(--surface) 60%)}
+.steps{display:grid;gap:8px;margin:10px 0 16px;font-size:14px}
+.steps div{display:flex;gap:10px;align-items:flex-start}
+.steps i{flex:none;width:24px;height:24px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 14px}
+.fld[data-t]{display:none}
+form[data-type=live] .fld[data-t~=live],form[data-type=recorded] .fld[data-t~=recorded],form[data-type=chapter] .fld[data-t~=chapter]{display:block}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle}
+th{color:var(--muted);font-size:12px;text-transform:uppercase}
+.tbl{overflow-x:auto}
+.banner{background:var(--warn-soft);color:var(--warn);border:1.5px solid var(--warn);padding:14px 18px;margin:14px;border-radius:14px;font-weight:600;font-size:14px}
+
+/* ---------- modal / watch ---------- */
+.ov{position:fixed;inset:0;background:rgba(15,5,6,.74);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:18px;z-index:1000}
+.modal{background:var(--surface);width:100%;max-width:580px;max-height:92vh;overflow-y:auto;border-radius:24px;padding:24px;border:1px solid var(--border);border-top:4px solid var(--primary);box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.modal.wide{max-width:1020px}
+.modal h3{font-size:21px;color:var(--primary);margin-bottom:14px}
+.box{background:var(--surface2);border:1px solid var(--border);padding:14px;border-radius:13px;font-size:14px;line-height:1.6;margin-bottom:14px;white-space:pre-wrap}
+.prow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
+.prow span:first-child{color:var(--muted);font-weight:500}
+.prow span:last-child{font-weight:600;text-align:right;word-break:break-all}
+.mfoot{display:flex;justify-content:flex-end;gap:10px;margin-top:16px;flex-wrap:wrap}
+.watch{display:grid;gap:12px}
+.watch.withchat{grid-template-columns:1fr 340px}
+.player{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:15px;overflow:hidden}
+.player iframe,.player video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.chat{width:100%;height:100%;min-height:420px;border:1px solid var(--border);border-radius:15px;background:var(--surface2)}
+.qr{display:block;margin:10px auto;border-radius:14px;background:#fff;padding:8px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:#1c0b0d;color:#fff;border:1px solid var(--gold);padding:12px 18px;border-radius:13px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:3000;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.spinner{display:grid;place-items:center;min-height:50vh;color:var(--muted);font-weight:600}
+
+/* ---------- responsive ---------- */
+@media(max-width:900px){
+  .auth{grid-template-columns:1fr}
+  .auth-hero{display:none}
+  .app{grid-template-columns:1fr}
+  .side{display:none}
+  .top{display:flex;position:sticky;top:0;z-index:50;background:var(--surface);border-bottom:2px solid var(--primary);padding:9px 14px;justify-content:space-between;align-items:center}
+  .top .brand{padding:0;border:none;margin:0}
+  .top .brand b{font-size:20px}
+  .top .tb{display:flex;gap:8px}
+  .main{padding:16px 14px 100px}
+  .hero{padding:18px;border-radius:20px}
+  .hero h2{font-size:21px}
+  .bottom{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--surface);border-top:1px solid var(--border);padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(0,0,0,.08)}
+  .bottom button{border:none;background:transparent;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;font-weight:600;color:var(--muted);padding:6px 2px;border-radius:12px}
+  .bottom button .ic{font-size:20px}
+  .bottom button.active{color:var(--primary);background:var(--primary-soft)}
+  .ov{align-items:flex-end;padding:0}
+  .modal{border-radius:24px 24px 0 0;max-height:95vh;padding:18px 14px calc(18px + env(safe-area-inset-bottom))}
+  .watch.withchat{grid-template-columns:1fr}
+  .chat{height:420px}
+  .row2{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr}
+  .controls input{max-width:none;width:100%}
+}
+</style>
+</head>
+<body>
+
+<div id="setupBanner" class="banner" hidden>
+  ⚙️ Firebase abhi set nahi hai. <b>index.html</b> ke upar <code>CONFIG.firebase</code> mein apni Firebase keys paste karein (FIREBASE-SETUP.txt dekhein).
+</div>
+
+<!-- ============ AUTH ============ -->
+<section class="auth" id="auth" hidden>
+  <div class="auth-hero">
+    <span class="logo" style="--s:110px" data-logo></span>
+    <h1>Knowledge<br><span class="gold">Imparting Classes</span></h1>
+    <p>Imparting Excellence. Crafting Bright Future.<br>Class 9 se 12 tak ki online padhai: live classes, recorded lectures aur chapter notes.</p>
+    <ul>
+      <li>🔴 Live Classes (seedha YouTube Live par)</li>
+      <li>🎥 Recorded Lectures</li>
+      <li>📚 Chapter Notes + Progress Tracker</li>
+      <li>📱 Mobile aur Computer dono par</li>
+    </ul>
+  </div>
+  <div class="auth-side">
+    <div class="auth-card">
+      <div class="lg"><span class="logo" style="--s:78px" data-logo></span></div>
+      <h2 id="authTitle">Welcome back</h2>
+      <p class="sub" id="authSub">Apne account mein login karein</p>
+      <div class="seg">
+        <button class="active" data-act="authTab" data-mode="login" id="tabLogin">Login</button>
+        <button data-act="authTab" data-mode="register" id="tabRegister">New Account</button>
+      </div>
+
+      <form id="loginForm" autocomplete="on">
+        <label class="field"><span>Email / Gmail</span><input type="email" id="loginEmail" required autocomplete="username" placeholder="example@gmail.com"></label>
+        <label class="field"><span>Password</span><input type="password" id="loginPassword" required autocomplete="current-password" placeholder="Password"></label>
+        <button class="btn block" id="loginBtn" type="submit">Login</button>
+        <button type="button" class="linkbtn" data-act="forgot">Password bhool gaye?</button>
+      </form>
+
+      <form id="registerForm" hidden autocomplete="on">
+        <label class="field"><span>Student Name</span><input id="rName" required maxlength="60" placeholder="Aapka naam"></label>
+        <div class="row2">
+          <label class="field"><span>Mobile Number</span><input id="rPhone" type="tel" inputmode="numeric" maxlength="10" required placeholder="10 digit number"></label>
+          <label class="field"><span>Class</span>
+            <select id="rClass" required><option value="">Select</option><option>9</option><option>10</option><option>11</option><option>12</option></select></label>
+        </div>
+        <label class="field"><span>Board</span>
+          <select id="rBoard" required><option value="">Select</option><option>CBSE</option><option>UP Board</option><option>ICSE</option><option>State Board</option></select></label>
+        <label class="field"><span>Email / Gmail</span><input type="email" id="rEmail" required autocomplete="username" placeholder="example@gmail.com"></label>
+        <label class="field"><span>Password (kam se kam 6 akshar)</span><input type="password" id="rPass" minlength="6" required autocomplete="new-password"></label>
+        <button class="btn block" id="registerBtn" type="submit">Create Account</button>
+      </form>
+      <p class="msg" id="authMsg"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ APP ============ -->
+<div class="app" id="app" hidden>
+  <aside class="side">
+    <div class="brand"><span class="logo" style="--s:50px" data-logo></span><div><b>KIC</b><small>Knowledge Imparting Classes</small></div></div>
+    <div id="navSide"></div>
+    <div class="side-foot">
+      <button class="btn ghost" data-act="theme" id="themeBtn">🌙 Dark Mode</button>
+      <button class="btn ghost" data-act="account">👤 My Account</button>
+    </div>
+  </aside>
+  <div>
+    <header class="top">
+      <div class="brand"><span class="logo" style="--s:38px" data-logo></span><div><b>KIC</b></div></div>
+      <div class="tb">
+        <button class="btn ghost sm" data-act="theme" id="themeBtn2">🌙</button>
+        <button class="btn sm" data-act="account">👤</button>
+      </div>
+    </header>
+    <main class="main">
+      <div class="live-banner" id="liveBanner" hidden></div>
+      <div class="hero">
+        <div>
+          <h2 id="heroTitle">Welcome!</h2>
+          <p id="heroSub"></p>
+          <select id="adminCls" hidden>
+            <option value="9">View: Class 9</option><option value="10">View: Class 10</option>
+            <option value="11">View: Class 11</option><option value="12">View: Class 12</option>
+          </select>
+        </div>
+        <div class="prog">
+          <div class="l"><span>Syllabus Progress</span><span id="progText">0%</span></div>
+          <div class="bar"><i id="progFill"></i></div>
+        </div>
+      </div>
+      <div id="view"><div class="spinner">Loading...</div></div>
+    </main>
+  </div>
+  <nav class="bottom" id="navBottom"></nav>
+</div>
+
+<div id="modalRoot"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* Logo: "logo.png" naam ki file index.html ke saath rakhein. Na mile to KIC badge dikhega. */
+document.querySelectorAll("[data-logo]").forEach((el) => {
+  el.innerHTML = '<img src="logo.png" alt="KIC" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'"><span class="fb">KIC</span>';
+});
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, sendPasswordResetEmail }
+  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, deleteDoc, collection, query, where, onSnapshot, serverTimestamp, deleteField }
+  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* =====================================================================
+   CONFIG  -  sirf yahi hissa aapko badalna hai
+   ===================================================================== */
+const CONFIG = {
+  firebase: {
+    apiKey: "AIzaSyBVJn6RwX3piamVyfCDhtsAKLpPX7r9h3s",
+    authDomain: "knowledgeimpartingclasses.firebaseapp.com",
+    projectId: "knowledgeimpartingclasses",
+    storageBucket: "knowledgeimpartingclasses.firebasestorage.app",
+    messagingSenderId: "991053911609",
+    appId: "1:991053911609:web:ac51dc1e0d3747c45c5fe8"
+  },
+  // Manual UPI payment (free). Student pay karke UTR daalta hai, admin approve karta hai.
+  upi: { id: "yourname@upi", name: "KIC Classes" },
+  youtubeChannel: "https://www.youtube.com/@KI_classes",
+  batches: {
+    "9":  { name: "Class 9 Foundation Batch",     price: 499,  desc: "Maths, Physics & Chemistry • Full Year",    validity: "Valid till March 2027" },
+    "10": { name: "Class 10 Board Topper Batch",  price: 699,  desc: "Maths, Physics & Chemistry • Board PYQs",   validity: "Valid till March 2027" },
+    "11": { name: "Class 11 Science Batch",       price: 999,  desc: "Physics, Chemistry & Mathematics",          validity: "Valid till March 2027" },
+    "12": { name: "Class 12 Board Mission Batch", price: 1199, desc: "Physics, Chemistry & Maths • Mission 95%+", validity: "Valid till March 2027" }
+  }
+};
+
+const SYLLABUS = {
+  "9": {
+    "Mathematics": [["Number Systems","Real numbers, rational and irrational numbers, laws of exponents, rationalising denominators."],["Polynomials","Zeros of a polynomial, remainder theorem, factor theorem, algebraic identities."],["Coordinate Geometry","Cartesian plane, plotting points (x, y), quadrants, distance from axes."],["Lines and Angles","Parallel lines, transversal, vertically opposite angles, angle sum property."]],
+    "Physics": [["Motion","Distance vs displacement, speed vs velocity, acceleration, equations of motion."],["Force and Laws of Motion","Newton's three laws, inertia and momentum."],["Gravitation","Universal law of gravitation, free fall, mass vs weight, buoyancy."]],
+    "Chemistry": [["Matter in Our Surroundings","States of matter, evaporation, latent heat, effect of temperature and pressure."],["Is Matter Around Us Pure?","Mixtures, solutions, colloids, suspensions, separation techniques."],["Atoms and Molecules","Laws of chemical combination, Dalton's theory, mole concept, chemical formulae."]]
+  },
+  "10": {
+    "Mathematics": [["Real Numbers","Fundamental Theorem of Arithmetic, HCF and LCM using prime factorisation."],["Quadratic Equations","Standard form, factorisation, quadratic formula, nature of roots."],["Introduction to Trigonometry","Trigonometric ratios, standard angles and identities."]],
+    "Physics": [["Light - Reflection and Refraction","Mirror formula, lens formula, magnification, refractive index."],["The Human Eye and the Colourful World","Defects of vision, dispersion through a prism, atmospheric refraction."],["Electricity","Ohm's law, resistance in series and parallel, heating effect, electric power."]],
+    "Chemistry": [["Chemical Reactions and Equations","Balancing equations, combination, decomposition, displacement, redox."],["Acids, Bases and Salts","pH scale, indicators, neutralisation, baking soda, washing soda, POP."],["Metals and Non-metals","Properties, reactivity series, ionic bonding, metallurgy."]]
+  },
+  "11": {
+    "Physics": [["Units and Measurements","SI units, significant figures, dimensional analysis."],["Laws of Motion","Impulse, friction, circular motion on banked roads, free body diagrams."]],
+    "Chemistry": [["Some Basic Concepts of Chemistry","Mole concept, stoichiometry, limiting reagent, molarity, molality."],["Chemical Bonding","VSEPR theory, hybridisation, Molecular Orbital Theory."]],
+    "Mathematics": [["Sets, Relations and Functions","Venn diagrams, domain and range, types of relations and functions."],["Limits and Derivatives","Standard limits, first principle, product and quotient rules."]]
+  },
+  "12": {
+    "Physics": [["Electric Charges and Fields","Coulomb's law, field lines, dipole, Gauss's law applications."],["Ray Optics and Optical Instruments","TIR, lens maker's formula, prism, microscope, telescope."]],
+    "Chemistry": [["Solutions","Raoult's law, ideal vs non-ideal solutions, colligative properties."],["Electrochemistry","Nernst equation, Kohlrausch's law, conductance, Faraday's laws."]],
+    "Mathematics": [["Matrices and Determinants","Matrix multiplication, inverse, adjoint, solving linear equations."],["Integrals","Substitution, partial fractions, integration by parts, definite integrals."]]
+  }
+};
+
+/* =====================================================================
+   HELPERS
+   ===================================================================== */
+const $ = (id) => document.getElementById(id);
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const safeUrl = (u) => { try { const x = new URL(String(u || "").trim()); return /^https?:$/.test(x.protocol) ? x.href : ""; } catch { return ""; } };
+const pad2 = (n) => String(n).padStart(2, "0");
+const todayISO = () => { const d = new Date(); return `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`; };
+const nowHM = () => { const d = new Date(); return `${pad2(d.getHours())}:${pad2(d.getMinutes())}`; };
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const fmtDate = (iso) => { const p = String(iso || "").split("-").map(Number); return p.length === 3 && p[0] ? `${pad2(p[2])} ${MONTHS[p[1]-1]}` : ""; };
+const fmt12 = (t) => { const [h,m] = t.split(":").map(Number); return `${h % 12 || 12}:${pad2(m)} ${h >= 12 ? "PM" : "AM"}`; };
+const toMin = (t) => { const [h,m] = t.split(":").map(Number); return h*60+m; };
+const rupees = (n) => "₹" + Number(n).toLocaleString("en-IN");
+const classes = ["9","10","11","12"];
+const subjectsFor = (cls) => Object.keys(SYLLABUS[cls] || {});
+
+let toastT;
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("show"),3200); }
+
+function ytId(u){
+  try{
+    const x=new URL(u); let id="";
+    if(x.hostname.includes("youtu.be")) id=x.pathname.slice(1);
+    else if(x.hostname.includes("youtube.com")){
+      if(x.pathname==="/watch") id=x.searchParams.get("v")||"";
+      else { const m=x.pathname.match(/^\/(live|embed|shorts)\/([\w-]{6,})/); if(m) id=m[2]; }
+    }
+    return /^[\w-]{6,}$/.test(id) ? id : "";
+  }catch{ return ""; }
+}
+
+/* =====================================================================
+   FIREBASE
+   ===================================================================== */
+const configured = !String(CONFIG.firebase.apiKey).startsWith("PASTE");
+let app, auth, db;
+if (configured) { app = initializeApp(CONFIG.firebase); auth = getAuth(app); db = getFirestore(app); }
+else { $("setupBanner").hidden = false; showAuth(); }
+
+/* =====================================================================
+   STATE
+   ===================================================================== */
+const S = {
+  user: null, profile: null, isAdmin: false,
+  purch: {}, content: [], progress: { completed: {}, notes: {} },
+  tab: "batches", subject: "", adminCls: null, adminSub: "live",
+  pending: [], pendingProfile: null, buyCls: ""
+};
+let unsubs = [], unsubContent = null, unsubPending = null, contentCls = null;
+let seenLive = null;
+
+const viewClass = () => S.isAdmin && S.adminCls ? S.adminCls : (S.profile?.studentClass || "9");
+const hasAccess = (cls) => S.isAdmin || S.purch[cls]?.status === "approved";
+
+/* ---------- theme ---------- */
+function applyTheme(dark){
+  document.body.classList.toggle("dark", dark);
+  $("themeBtn").textContent = dark ? "☀️ Light Mode" : "🌙 Dark Mode";
+  $("themeBtn2").textContent = dark ? "☀️" : "🌙";
+  document.querySelector('meta[name=theme-color]').content = dark ? "#0c0708" : "#b5121b";
+}
+applyTheme(localStorage.getItem("kic_theme") === "dark");
+
+/* =====================================================================
+   AUTH
+   ===================================================================== */
+function setMsg(m, ok){ const e=$("authMsg"); e.textContent=m; e.classList.toggle("ok",!!ok); }
+function authError(e){
+  const c = e?.code || "";
+  if (/invalid-credential|wrong-password|user-not-found|invalid-login/.test(c)) return "Email ya password galat hai.";
+  if (c.includes("email-already-in-use")) return "Is email se account pehle se hai. Login karein.";
+  if (c.includes("weak-password")) return "Password kam se kam 6 akshar ka rakhein.";
+  if (c.includes("too-many-requests")) return "Bahut zyada koshish. Thodi der baad try karein.";
+  if (c.includes("network")) return "Internet check karein.";
+  if (c.includes("invalid-email")) return "Email sahi nahi hai.";
+  if (c.includes("unauthorized-domain")) return "Ye website Firebase ke Authorized domains mein add nahi hai.";
+  return "Kuch gadbad hui: " + (e?.message || c);
+}
+function authTab(mode){
+  const login = mode === "login";
+  $("loginForm").hidden = !login; $("registerForm").hidden = login;
+  $("tabLogin").classList.toggle("active", login); $("tabRegister").classList.toggle("active", !login);
+  $("authTitle").textContent = login ? "Welcome back" : "Naya account banayein";
+  $("authSub").textContent = login ? "Apne account mein login karein" : "Class aur board chunkar shuru karein";
+  setMsg("");
+}
+$("loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!configured) return setMsg("Pehle Firebase config bharein.");
+  const b = $("loginBtn"); b.disabled = true;
+  try { await signInWithEmailAndPassword(auth, $("loginEmail").value.trim(), $("loginPassword").value); $("loginForm").reset(); setMsg(""); }
+  catch (err) { setMsg(authError(err)); }
+  finally { b.disabled = false; }
+});
+$("registerForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!configured) return setMsg("Pehle Firebase config bharein.");
+  const name=$("rName").value.trim(), phone=$("rPhone").value.trim(), cls=$("rClass").value, board=$("rBoard").value;
+  if (name.length < 2) return setMsg("Sahi naam likhein.");
+  if (!/^[6-9]\d{9}$/.test(phone)) return setMsg("10 digit ka sahi mobile number daalein.");
+  if (!cls || !board) return setMsg("Class aur board chunein.");
+  const b = $("registerBtn"); b.disabled = true;
+  S.pendingProfile = { name, phone, studentClass: cls, board };
+  try { await createUserWithEmailAndPassword(auth, $("rEmail").value.trim(), $("rPass").value); $("registerForm").reset(); setMsg(""); }
+  catch (err) { S.pendingProfile = null; setMsg(authError(err)); }
+  finally { b.disabled = false; }
+});
+async function forgot(){
+  const email = $("loginEmail").value.trim();
+  if (!email) return setMsg("Upar email likhein, phir 'Password bhool gaye' dabayein.");
+  try { await sendPasswordResetEmail(auth, email); setMsg("Reset link aapke email par bhej diya gaya.", true); }
+  catch (err) { setMsg(authError(err)); }
+}
+function unsubAll(){
+  unsubs.forEach((u) => u()); unsubs = [];
+  if (unsubContent) { unsubContent(); unsubContent = null; }
+  if (unsubPending) { unsubPending(); unsubPending = null; }
+  contentCls = null; seenLive = null;
+}
+
+if (configured) onAuthStateChanged(auth, async (u) => {
+  unsubAll();
+  if (!u) { S.user = null; S.profile = null; S.isAdmin = false; S.purch = {}; S.content = []; showAuth(); return; }
+  S.user = u;
+  try {
+    const [adm, prof] = await Promise.all([getDoc(doc(db,"admins",u.uid)), getDoc(doc(db,"users",u.uid))]);
+    S.isAdmin = adm.exists();
+    if (prof.exists()) S.profile = prof.data();
+    else {
+      const base = S.pendingProfile || { name: (u.email || "Student").split("@")[0], phone: "", studentClass: S.isAdmin ? "12" : "9", board: "CBSE" };
+      S.profile = { ...base, email: u.email };
+      await setDoc(doc(db,"users",u.uid), { ...S.profile, createdAt: serverTimestamp() });
+    }
+    S.pendingProfile = null;
+    S.adminCls = null; S.tab = S.isAdmin ? "admin" : "batches"; S.adminSub = "live";
+    S.subject = subjectsFor(viewClass())[0];
+    subscribeAll(); showApp();
+  } catch (err) { console.error(err); toast("Load nahi ho paya: " + (err.code || err.message)); }
+});
+
+function showAuth(){ $("auth").hidden = false; $("app").hidden = true; authTab("login"); }
+function showApp(){ $("auth").hidden = true; $("app").hidden = false; renderAll(); }
+
+function subscribeAll(){
+  const uid = S.user.uid;
+  unsubs.push(onSnapshot(query(collection(db,"purchases"), where("uid","==",uid)), (snap) => {
+    const m = {}; snap.forEach((d) => { m[d.data().cls] = { id: d.id, ...d.data() }; });
+    S.purch = m; subscribeContent(); renderAll();
+  }, (e) => console.error("purchases", e)));
+  unsubs.push(onSnapshot(doc(db,"progress",uid), (d) => {
+    const x = d.exists() ? d.data() : {};
+    S.progress = { completed: x.completed || {}, notes: x.notes || {} };
+    updateProgress(); if (S.tab === "chapters") fillChapters();
+  }, (e) => console.error("progress", e)));
+  if (S.isAdmin) {
+    unsubPending = onSnapshot(query(collection(db,"purchases"), where("status","==","pending")), (snap) => {
+      S.pending = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      renderNav(); if (S.tab === "admin" && S.adminSub === "pay") fillPayments();
+    }, (e) => console.error("pending", e));
+  }
+}
+
+function subscribeContent(){
+  const cls = viewClass();
+  if (unsubContent && contentCls === cls && hasAccess(cls)) return;
+  if (unsubContent) { unsubContent(); unsubContent = null; }
+  contentCls = cls; seenLive = null;
+  if (!hasAccess(cls)) { S.content = []; fillBanner(); return; }
+  unsubContent = onSnapshot(query(collection(db,"content"), where("cls","==",cls)), (snap) => {
+    S.content = snap.docs.map((d) => ({ id: d.id, ...d.data({ serverTimestamps: "estimate" }) }))
+      .sort((a,b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
+    notifyLive(); fillBanner(); refreshCurrentTab(); updateProgress();
+  }, (e) => { console.error("content", e); toast("Content load nahi hua (rules / purchase check karein)."); });
+}
+
+/* =====================================================================
+   NAV + RENDER
+   ===================================================================== */
+const NAV = [
+  { id:"batches",  ic:"🛒", label:"Batches",  full:"Batches (Store)" },
+  { id:"live",     ic:"🔴", label:"Live",     full:"Live Classes" },
+  { id:"recorded", ic:"🎥", label:"Lectures", full:"Recorded Lectures" },
+  { id:"chapters", ic:"📚", label:"Notes",    full:"Chapters & Notes" }
+];
+function renderNav(){
+  const items = [...NAV];
+  if (S.isAdmin) items.push({ id:"admin", ic:"⚙️", label:"Admin", full:"Admin Panel" });
+  const dot = S.isAdmin && S.pending.length ? ` <span class="badge warn">${S.pending.length}</span>` : "";
+  $("navSide").innerHTML = items.map((n) => `<button class="nav-btn ${S.tab===n.id?"active":""}" data-act="tab" data-tab="${n.id}"><span class="ic">${n.ic}</span>${n.full}${n.id==="admin"?dot:""}</button>`).join("");
+  $("navBottom").innerHTML = items.map((n) => `<button class="${S.tab===n.id?"active":""}" data-act="tab" data-tab="${n.id}"><span class="ic">${n.ic}</span>${n.label}${n.id==="admin"&&S.pending.length?" •":""}</button>`).join("");
+}
+function renderAll(){
+  if (!S.profile) return;
+  const cls = viewClass();
+  $("heroTitle").textContent = `Welcome, ${S.profile.name}!`;
+  $("heroSub").innerHTML = S.isAdmin
+    ? `Admin mode <span class="pill-admin">ADMIN</span> • Viewing Class ${esc(cls)}`
+    : `Class ${esc(S.profile.studentClass)} (${esc(S.profile.board)}) • ${esc(S.profile.email || S.user.email)}`;
+  const sel = $("adminCls"); sel.hidden = !S.isAdmin; sel.value = cls;
+  renderNav(); renderTab(); updateProgress(); fillBanner();
+}
+function refreshCurrentTab(){
+  if (S.tab === "live") fillLive();
+  else if (S.tab === "recorded") fillRecorded();
+  else if (S.tab === "chapters") fillChapters();
+  else if (S.tab === "admin" && S.adminSub === "live") fillLiveNowList();
+}
+function switchTab(t){ S.tab = t; renderNav(); renderTab(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+
+function lockedHTML(name){
+  const cls = viewClass(), b = CONFIG.batches[cls], p = S.purch[cls];
+  const pending = p?.status === "pending";
+  return `<div class="lock"><div class="e">${pending ? "⏳" : "🔒"}</div>
+    <h3>${esc(name)} ${pending ? "ke liye Payment Verify ho rahi hai" : "Locked"}</h3>
+    <p>${pending ? "Aapki payment request admin ke paas hai. Approve hote hi sab kuch khul jayega."
+      : `Class ${esc(cls)} ka ${esc(name)} dekhne ke liye <b>${esc(b.name)}</b> (${rupees(b.price)}) kharidein.`}</p>
+    <button class="btn" data-act="tab" data-tab="batches">🛒 Batches dekhein</button></div>`;
+}
+function renderTab(){
+  const v = $("view"), cls = viewClass();
+  if (S.tab === "batches") return fillBatches();
+  if (S.tab === "admin") return renderAdmin();
+  const names = { live:"Live Classes", recorded:"Recorded Lectures", chapters:"Chapters & Notes" };
+  if (!hasAccess(cls)) { v.innerHTML = lockedHTML(names[S.tab]); return; }
+  if (S.tab === "live") { v.innerHTML = `<div class="grid" id="liveGrid"></div>`; fillLive(); }
+  else if (S.tab === "recorded") { v.innerHTML = `<div class="grid" id="recGrid"></div>`; fillRecorded(); }
+  else if (S.tab === "chapters") {
+    if (!subjectsFor(cls).includes(S.subject)) S.subject = subjectsFor(cls)[0];
+    v.innerHTML = `<div class="controls"><div class="tabs" id="subTabs"></div><input id="chSearch" placeholder="🔍 Chapter search..." /></div><div class="grid" id="chGrid"></div>`;
+    fillChapters();
+  }
+}
+
+/* ---------- Batches ---------- */
+function fillBatches(){
+  $("view").innerHTML = `<div class="grid">${classes.map((cls) => {
+    const b = CONFIG.batches[cls], p = S.purch[cls], st = p?.status;
+    const owned = st === "approved" || S.isAdmin;
+    const badge = owned ? `<span class="badge ok">${S.isAdmin ? "ADMIN ACCESS" : "PURCHASED ✓"}</span>` : st === "pending" ? `<span class="badge warn">VERIFICATION PENDING</span>` : st === "rejected" ? `<span class="badge" style="background:var(--danger-soft);color:var(--danger)">REJECTED</span>` : `<span class="badge gold">CLASS ${cls}</span>`;
+    const btn = owned ? `<button class="btn ghost block" data-act="openBatch" data-cls="${cls}">Unlocked, Open Batch</button>`
+      : st === "pending" ? `<button class="btn ghost block" data-act="buy" data-cls="${cls}">⏳ Status dekhein</button>`
+      : `<button class="btn block" data-act="buy" data-cls="${cls}">Buy Now (${rupees(b.price)})</button>`;
+    return `<div class="card ${owned ? "done" : ""}">
+      <div>${badge}<h3 style="margin-top:8px">${esc(b.name)}</h3><p class="muted" style="margin:4px 0 10px">${esc(b.desc)}</p><div class="price">${rupees(b.price)}</div></div>
+      <ul class="feat"><li>✅ Daily Live Classes</li><li>✅ All Recorded Lectures</li><li>✅ Chapter Notes & Tracker</li><li>📅 ${esc(b.validity)}</li></ul>${btn}</div>`;
+  }).join("")}</div>`;
+}
+
+/* ---------- Live ---------- */
+function liveWindow(it){
+  const now = new Date();
+  let y, m, d;
+  if (it.repeat === "daily" || !it.date) { y = now.getFullYear(); m = now.getMonth(); d = now.getDate(); }
+  else { const p = it.date.split("-").map(Number); y = p[0]; m = p[1]-1; d = p[2]; }
+  const [sh,sm] = it.start.split(":").map(Number), [eh,em] = it.end.split(":").map(Number);
+  return { s: new Date(y,m,d,sh,sm), e: new Date(y,m,d,eh,em), now };
+}
+function liveStatus(it){
+  if (it.instant) return it.liveState === "live" ? "LIVE" : "ENDED";   // "Go Live" wali class
+  const w = liveWindow(it);
+  return w.now >= w.s && w.now < w.e ? "LIVE" : w.now < w.s ? "UPCOMING" : "ENDED";
+}
+function fillLive(){
+  const g = $("liveGrid"); if (!g) return;
+  const order = { LIVE:0, UPCOMING:1, ENDED:2 };
+  const items = S.content.filter((c) => c.type === "live").map((it) => ({ it, st: liveStatus(it) }))
+    .sort((a,b) => order[a.st] - order[b.st] || a.it.start.localeCompare(b.it.start));
+  if (!items.length) { g.innerHTML = `<div class="empty">Abhi koi live class nahi hai.</div>`; return; }
+  g.innerHTML = items.map(({ it, st }) => {
+    const badge = st === "LIVE" ? `<span class="badge live">● LIVE NOW</span>` : st === "UPCOMING" ? `<span class="badge">UPCOMING</span>` : `<span class="badge grey">ENDED</span>`;
+    const when = it.instant ? "Abhi chal rahi hai" : `${it.repeat === "daily" ? "Roz" : fmtDate(it.date)}, ${fmt12(it.start)} - ${fmt12(it.end)}`;
+    const label = st === "LIVE" ? "▶ Join Live Now" : st === "UPCOMING" ? "🔔 Watch / Reminder" : "Channel par dekhein";
+    return `<div class="card ${st==="LIVE"?"islive":""} ${st==="ENDED"?"ended":""}">
+      <div class="between">${badge}<span class="muted" style="font-weight:600">${esc(when)}</span></div>
+      <h3>${esc(it.subject)}</h3><p class="muted">${esc(it.title)}</p>
+      <div class="actions"><button class="btn ${st==="LIVE"?"live":"ghost"}" data-act="play" data-id="${esc(it.id)}">${label}</button>
+      ${S.isAdmin ? `<button class="btn danger sm" style="flex:0" data-act="delContent" data-id="${esc(it.id)}">🗑</button>` : ""}</div></div>`;
+  }).join("");
+}
+function fillBanner(){
+  const el = $("liveBanner"); if (!el) return;
+  const lives = S.content.filter((c) => c.type === "live" && liveStatus(c) === "LIVE");
+  if (!lives.length) { el.hidden = true; el.innerHTML = ""; return; }
+  const l = lives[0]; el.hidden = false;
+  el.innerHTML = `<span class="badge live">● LIVE NOW</span><b>${esc(l.subject)}: ${esc(l.title)}</b><button class="btn live sm" data-act="play" data-id="${esc(l.id)}">▶ Join Now</button>`;
+}
+function notifyLive(){
+  const ids = S.content.filter((c) => c.type === "live" && liveStatus(c) === "LIVE").map((c) => c.id);
+  if (seenLive && !S.isAdmin) { const fresh = ids.filter((i) => !seenLive.has(i)); if (fresh.length) toast("🔴 Live class shuru ho gayi! Join karein."); }
+  seenLive = new Set(ids);
+}
+
+/* ---------- Recorded ---------- */
+function fillRecorded(){
+  const g = $("recGrid"); if (!g) return;
+  const items = S.content.filter((c) => c.type === "recorded");
+  if (!items.length) { g.innerHTML = `<div class="empty">Abhi koi recorded lecture nahi hai.</div>`; return; }
+  g.innerHTML = items.map((r) => `<div class="card">
+    <div class="between"><span class="badge gold">RECORDED</span><span class="muted" style="font-weight:600">${esc(r.duration || "")} • ${esc(fmtDate(r.date))}</span></div>
+    <h3>${esc(r.subject)}</h3><p class="muted">${esc(r.title)}</p>
+    <div class="actions"><button class="btn navy" data-act="play" data-id="${esc(r.id)}">▶ Watch Recorded</button>
+    ${S.isAdmin ? `<button class="btn danger sm" style="flex:0" data-act="delContent" data-id="${esc(r.id)}">🗑</button>` : ""}</div></div>`).join("");
+}
+
+/* ---------- Chapters ---------- */
+function getChapters(cls, subject){
+  const built = ((SYLLABUS[cls] || {})[subject] || []).map(([title,note],i) => ({ id:`${cls}_${subject}_${i}`, title, note, builtin:true }));
+  const custom = S.content.filter((c) => c.type === "chapter" && c.subject === subject && c.cls === cls)
+    .sort((a,b) => (a.createdAt?.toMillis?.() || 0) - (b.createdAt?.toMillis?.() || 0))
+    .map((c) => ({ ...c, note: c.note || (c.fileUrl ? "Attached notes file dekhein." : "Teacher dwara joda gaya chapter.") }));
+  return [...built, ...custom];
+}
+function findChapter(id){
+  const cls = viewClass();
+  for (const s of subjectsFor(cls)) { const f = getChapters(cls, s).find((c) => c.id === id); if (f) return f; }
+  return null;
+}
+function fillChapters(){
+  const g = $("chGrid"); if (!g) return;
+  const cls = viewClass();
+  $("subTabs").innerHTML = subjectsFor(cls).map((s) => `<button class="${s===S.subject?"active":""}" data-act="subject" data-s="${esc(s)}">${esc(s)}</button>`).join("");
+  const q = ($("chSearch")?.value || "").trim().toLowerCase();
+  const list = getChapters(cls, S.subject);
+  const html = list.map((ch, i) => {
+    if (q && !ch.title.toLowerCase().includes(q)) return "";
+    const done = !!S.progress.completed[ch.id];
+    const tags = ch.fileUrl ? `<span class="badge grey">📎 Notes file</span>` : "";
+    return `<div class="card ${done?"done":""}">
+      <div><div class="between"><span class="badge gold">Chapter ${i+1}</span>
+        <span style="display:flex;gap:6px;align-items:center"><span class="badge ${done?"ok":"grey"}">${done?"Completed":"Pending"}</span>${S.isAdmin && !ch.builtin ? `<button class="btn danger sm" data-act="delContent" data-id="${esc(ch.id)}">🗑</button>` : ""}</span></div>
+        <h3 style="margin-top:8px">${esc(ch.title)}</h3><p class="muted" style="margin-top:6px">${esc(ch.note)}</p>${tags ? `<div style="margin-top:8px">${tags}</div>` : ""}</div>
+      <div class="actions"><button class="btn ghost" data-act="notes" data-id="${esc(ch.id)}">📝 Notes</button>
+      <button class="btn live" data-act="chVideo" data-id="${esc(ch.id)}">▶ Video</button>
+      <button class="btn ${done?"ok":"ghost"} block" style="flex-basis:100%" data-act="done" data-id="${esc(ch.id)}">${done ? "Completed ✓ (Undo)" : "Mark as Completed"}</button></div></div>`;
+  }).join("");
+  g.innerHTML = html || `<div class="empty">Koi chapter nahi mila.</div>`;
+}
+document.addEventListener("input", (e) => { if (e.target.id === "chSearch") fillChapters(); });
+
+async function toggleDone(id){
+  const was = !!S.progress.completed[id];
+  try { await setDoc(doc(db,"progress",S.user.uid), { completed: { [id]: was ? deleteField() : true } }, { merge: true }); }
+  catch (e) { toast("Save nahi hua: " + (e.code || e.message)); }
+}
+function updateProgress(){
+  if (!S.profile) return;
+  const cls = viewClass(); let total = 0, done = 0;
+  if (hasAccess(cls)) subjectsFor(cls).forEach((s) => getChapters(cls, s).forEach((c) => { total++; if (S.progress.completed[c.id]) done++; }));
+  const p = total ? Math.round(done / total * 100) : 0;
+  $("progText").textContent = `${p}% (${done}/${total})`; $("progFill").style.width = p + "%";
+}
+
+/* =====================================================================
+   MODALS + PLAYER
+   ===================================================================== */
+function openModal(html, wide){ $("modalRoot").innerHTML = `<div class="ov" data-act="ovClose"><div class="modal ${wide?"wide":""}" role="dialog">${html}</div></div>`; }
+function closeModal(){ $("modalRoot").innerHTML = ""; }
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+
+function playMedia(title, url, fileUrl, isLive){
+  const id = url ? ytId(url) : "";
+  if (fileUrl) return openModal(`<h3>${esc(title)}</h3><div class="player"><video src="${esc(fileUrl)}" controls autoplay playsinline controlsList="nodownload"></video></div><div class="mfoot"><button class="btn ghost" data-act="closeModal">Close</button></div>`, true);
+  if (id) {
+    const chat = isLive ? `<iframe class="chat" title="Live chat" src="https://www.youtube.com/live_chat?v=${id}&embed_domain=${encodeURIComponent(location.hostname)}"></iframe>` : "";
+    return openModal(`<h3>${isLive ? `<span class="badge live">● LIVE</span> ` : ""}${esc(title)}</h3>
+      <div class="watch ${isLive ? "withchat" : ""}"><div class="player"><iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0&autoplay=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>${chat}</div>
+      <div class="mfoot"><a class="btn ghost" target="_blank" rel="noopener" href="${esc(url)}">YouTube par kholein</a><button class="btn" data-act="closeModal">Close</button></div>`, true);
+  }
+  window.open(safeUrl(url) || CONFIG.youtubeChannel, "_blank", "noopener,noreferrer");
+}
+
+function openNotes(id){
+  const ch = findChapter(id); if (!ch) return;
+  const attach = ch.fileUrl ? `<div class="box"><b>📎 ${esc(ch.fileName || "Notes file")}</b><br><a class="btn sm" style="margin-top:8px" target="_blank" rel="noopener noreferrer" href="${esc(ch.fileUrl)}">Open Notes</a></div>` : "";
+  openModal(`<h3>${esc(ch.title)}</h3><div class="box">${esc(ch.note)}</div>${attach}
+    <label class="field"><span>Aapke personal notes (account mein save honge)</span><textarea id="pNote" placeholder="Formulas, key points, doubts...">${esc(S.progress.notes[id] || "")}</textarea></label>
+    <div class="mfoot"><button class="btn ghost" data-act="closeModal">Close</button><button class="btn ok" data-act="saveNote" data-id="${esc(id)}">Save Note</button></div>`);
+}
+async function saveNote(id){
+  const v = $("pNote").value.trim();
+  try { await setDoc(doc(db,"progress",S.user.uid), { notes: { [id]: v ? v : deleteField() } }, { merge: true }); closeModal(); toast("Note save ho gaya."); }
+  catch (e) { toast("Save nahi hua: " + (e.code || e.message)); }
+}
+
+function openAccount(){
+  const p = S.profile;
+  openModal(`<h3>👤 My Account</h3>
+    <label class="field"><span>Name</span><input id="aName" value="${esc(p.name)}" maxlength="60"></label>
+    <div class="row2"><label class="field"><span>Mobile</span><input id="aPhone" value="${esc(p.phone)}" maxlength="10" inputmode="numeric"></label>
+    <label class="field"><span>Class</span><select id="aClass">${classes.map((c)=>`<option ${c===p.studentClass?"selected":""}>${c}</option>`).join("")}</select></label></div>
+    <label class="field"><span>Board</span><select id="aBoard">${["CBSE","UP Board","ICSE","State Board"].map((b)=>`<option ${b===p.board?"selected":""}>${b}</option>`).join("")}</select></label>
+    <div class="prow"><span>Email</span><span>${esc(p.email || S.user.email)}</span></div>
+    <div class="prow"><span>Batch status</span><span>${S.isAdmin ? "Admin (all access)" : hasAccess(p.studentClass) ? "Purchased ✓" : "Not purchased"}</span></div>
+    <div class="mfoot"><button class="btn ghost" data-act="closeModal">Close</button><button class="btn ok" data-act="saveProfile">Save</button><button class="btn danger" data-act="logout">Logout</button></div>`);
+}
+async function saveProfile(){
+  const name=$("aName").value.trim(), phone=$("aPhone").value.trim();
+  if (name.length < 2) return toast("Sahi naam likhein.");
+  if (phone && !/^[6-9]\d{9}$/.test(phone)) return toast("Sahi mobile number daalein.");
+  const upd = { name, phone, studentClass: $("aClass").value, board: $("aBoard").value };
+  try {
+    await updateDoc(doc(db,"users",S.user.uid), upd);
+    S.profile = { ...S.profile, ...upd };
+    S.subject = subjectsFor(viewClass())[0]; subscribeContent(); closeModal(); renderAll(); toast("Profile update ho gaya.");
+  } catch (e) { toast("Save nahi hua: " + (e.code || e.message)); }
+}
+
+/* =====================================================================
+   PURCHASE (UPI + admin approval)
+   ===================================================================== */
+function openBuy(cls){
+  const b = CONFIG.batches[cls], p = S.purch[cls];
+  S.buyCls = cls;
+  if (p?.status === "approved") return openModal(`<h3>${esc(b.name)}</h3><div class="box">✅ Ye batch aapke account par unlock hai.</div><div class="mfoot"><button class="btn" data-act="closeModal">Theek hai</button></div>`);
+  if (p?.status === "pending") return openModal(`<h3>⏳ Verification Pending</h3><div class="box">Aapki payment request (UTR: ${esc(p.txnId || "-")}) admin ke paas hai. Approve hote hi batch unlock ho jayega.</div><div class="mfoot"><button class="btn" data-act="closeModal">Theek hai</button></div>`);
+  const upiLink = `upi://pay?pa=${encodeURIComponent(CONFIG.upi.id)}&pn=${encodeURIComponent(CONFIG.upi.name)}&am=${b.price}&cu=INR&tn=${encodeURIComponent("KIC Class " + cls)}`;
+  const qr = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=4&data=${encodeURIComponent(upiLink)}`;
+  openModal(`<h3>${esc(b.name)} - ${rupees(b.price)}</h3>
+    ${p?.status === "rejected" ? `<div class="box" style="color:var(--danger)">Pichli payment verify nahi ho paayi. Sahi UTR ke saath dobara bhejein.</div>` : ""}
+    <div class="box" style="text-align:center">
+      <b>UPI ID: ${esc(CONFIG.upi.id)}</b><br><span class="muted">Amount: ${rupees(b.price)}</span>
+      <img class="qr" src="${esc(qr)}" width="190" height="190" alt="UPI QR">
+      <a class="btn gold sm" href="${esc(upiLink)}">📱 Phone mein UPI app kholein</a>
+    </div>
+    <form id="upiForm"><label class="field"><span>Payment ke baad 12 digit UTR / Transaction ID likhein</span><input id="utr" inputmode="numeric" maxlength="22" required placeholder="e.g. 412345678901"></label>
+    <div class="mfoot"><button type="button" class="btn ghost" data-act="closeModal">Cancel</button><button type="submit" class="btn ok" id="utrBtn">Payment Submit karein</button></div></form>`);
+}
+async function submitUpi(){
+  const cls = S.buyCls, utr = $("utr").value.trim();
+  if (!/^[A-Za-z0-9]{8,22}$/.test(utr)) return toast("Sahi UTR / Transaction ID daalein.");
+  const b = $("utrBtn"); b.disabled = true;
+  const id = `${S.user.uid}_${cls}`, r = doc(db,"purchases",id), existing = S.purch[cls];
+  try {
+    if (existing?.status === "rejected") await updateDoc(r, { status: "pending", txnId: utr, method: "UPI" });
+    else await setDoc(r, { uid: S.user.uid, cls, status: "pending", method: "UPI", txnId: utr, name: S.profile.name, email: S.user.email, createdAt: serverTimestamp() });
+    closeModal(); toast("Payment request bhej di gayi. Admin verify karega.");
+  } catch (e) { toast("Submit nahi hua: " + (e.code || e.message)); b.disabled = false; }
+}
+
+/* =====================================================================
+   ADMIN
+   ===================================================================== */
+function renderAdmin(){
+  if (!S.isAdmin) { $("view").innerHTML = ""; return; }
+  const cls = viewClass();
+  const subs = [["live","🔴 Go Live"],["add","➕ Add Content"],["pay",`💰 Payments${S.pending.length?` (${S.pending.length})`:""}`],["stu","🎓 Students"]];
+  $("view").innerHTML = `<div class="tabs" style="margin-bottom:16px">${subs.map(([k,l]) => `<button class="${S.adminSub===k?"active":""}" data-act="adminSub" data-k="${k}">${l}</button>`).join("")}</div><div id="adminBody"></div>`;
+
+  if (S.adminSub === "live") {
+    $("adminBody").innerHTML = `
+      <div class="panel golive">
+        <h3>🔴 Go Live (Class ${esc(cls)})</h3>
+        <p class="muted">Upar "View: Class" se class chunein. Go Live dabate hi us class ke sab students ko <b>LIVE NOW</b> dikhega.</p>
+        <div class="steps">
+          <div><i>1</i><span>Phone mein <b>YouTube app → ➕ → Go Live</b> se apni live stream shuru karein (ya neeche wala button dabayein).</span></div>
+          <div><i>2</i><span>Live ka <b>link copy</b> karke yahan paste karein.</span></div>
+          <div><i>3</i><span>Subject aur topic bharkar <b>GO LIVE NOW</b> dabayein. Class turant live ho jayegi aur video YouTube par bhi chalta rahega.</span></div>
+        </div>
+        <a class="btn ghost sm" style="margin-bottom:14px" target="_blank" rel="noopener" href="https://studio.youtube.com">▶ YouTube Live kholein</a>
+        <form id="goLiveForm">
+          <div class="fgrid">
+            <label class="field"><span>Subject</span><select id="gSubject">${subjectsFor(cls).map((s)=>`<option>${esc(s)}</option>`).join("")}</select></label>
+            <label class="field"><span>Topic / Chapter</span><input id="gTitle" required maxlength="140" placeholder="e.g. Trigonometry Important Questions"></label>
+            <label class="field"><span>YouTube Live ka link</span><input type="url" id="gUrl" required placeholder="https://youtube.com/live/... ya youtu.be/..."></label>
+          </div>
+          <button class="btn live big" type="submit" id="gBtn">🔴 GO LIVE NOW</button>
+        </form>
+      </div>
+      <div class="panel"><h3>Abhi chal rahi live classes</h3><div id="liveNowList"></div></div>`;
+    fillLiveNowList();
+  } else if (S.adminSub === "add") {
+    $("adminBody").innerHTML = `<div class="panel"><h3>Content add karein (Class ${esc(cls)})</h3>
+      <p class="muted" style="margin-bottom:12px">Pehle se schedule ki hui class, recorded lecture ya chapter notes yahan se daalein. Video ke liye YouTube (unlisted) link best hai.</p>
+      <form id="contentForm" data-type="live">
+        <div class="fgrid">
+          <label class="field"><span>Kya add karna hai?</span><select id="cType"><option value="live">📅 Scheduled Live Class</option><option value="recorded">🎥 Recorded Lecture</option><option value="chapter">📚 Chapter + Notes</option></select></label>
+          <label class="field"><span>Subject</span><select id="cSubject">${subjectsFor(cls).map((s)=>`<option>${esc(s)}</option>`).join("")}</select></label>
+          <label class="field"><span id="cTitleLbl">Topic</span><input id="cTitle" required maxlength="140"></label>
+          <label class="field fld" data-t="live"><span>Date</span><input type="date" id="cDate" value="${todayISO()}"></label>
+          <label class="field fld" data-t="live"><span>Start time</span><input type="time" id="cStart" value="18:00"></label>
+          <label class="field fld" data-t="live"><span>End time</span><input type="time" id="cEnd" value="19:00"></label>
+          <label class="field fld" data-t="live"><span>Repeat</span><select id="cRepeat"><option value="">Sirf ek baar</option><option value="daily">Roz isi time par</option></select></label>
+          <label class="field fld" data-t="recorded"><span>Duration (e.g. 25m)</span><input id="cDuration" maxlength="20"></label>
+          <label class="field fld" data-t="recorded"><span>Date</span><input type="date" id="cDate2" value="${todayISO()}"></label>
+          <label class="field fld" data-t="chapter"><span>Notes text</span><textarea id="cNote" maxlength="1500" style="min-height:70px"></textarea></label>
+          <label class="field"><span>YouTube / Video link</span><input type="url" id="cUrl" placeholder="https://youtube.com/..."></label>
+          <label class="field fld" data-t="chapter"><span>Notes PDF/Image ka link (Google Drive etc.)</span><input type="url" id="cNoteUrl" placeholder="https://drive.google.com/..."></label>
+        </div>
+        <button class="btn" type="submit" id="cBtn">💾 Save</button>
+      </form></div>`;
+    syncFormType();
+  } else if (S.adminSub === "pay") { $("adminBody").innerHTML = `<div id="payList"></div>`; fillPayments(); }
+  else { $("adminBody").innerHTML = `<div class="panel"><h3>Students</h3><div class="tbl" id="stuList"><div class="muted">Loading...</div></div></div>`; fillStudents(); }
+}
+function syncFormType(){
+  const f = $("contentForm"); if (!f) return;
+  const t = $("cType").value; f.dataset.type = t;
+  $("cTitleLbl").textContent = t === "live" ? "Topic" : t === "recorded" ? "Lecture title" : "Chapter name";
+}
+
+/* ---------- GO LIVE ---------- */
+function fillLiveNowList(){
+  const el = $("liveNowList"); if (!el) return;
+  const list = S.content.filter((c) => c.instant && c.liveState === "live");
+  el.innerHTML = list.length ? list.map((c) => `<div class="between" style="padding:10px 0;border-bottom:1px solid var(--border);gap:12px;flex-wrap:wrap">
+      <div><span class="badge live">● LIVE</span> <b>${esc(c.subject)}</b><div class="muted">${esc(c.title)}</div></div>
+      <div style="display:flex;gap:8px"><button class="btn ghost sm" data-act="play" data-id="${esc(c.id)}">👁 Dekhein</button><button class="btn danger sm" data-act="endLive" data-id="${esc(c.id)}">⏹ End Live</button></div></div>`).join("")
+    : `<div class="muted">Abhi koi live class nahi chal rahi.</div>`;
+}
+async function goLive(){
+  const cls = viewClass(), url = safeUrl($("gUrl").value), title = $("gTitle").value.trim(), subject = $("gSubject").value;
+  if (!title) return toast("Topic likhein.");
+  if (!url || !ytId(url)) return toast("Sahi YouTube live link daalein.");
+  const b = $("gBtn"); b.disabled = true; b.textContent = "Going live...";
+  try {
+    await addDoc(collection(db,"content"), {
+      type: "live", instant: true, liveState: "live", cls, subject, title, url,
+      date: todayISO(), start: nowHM(), end: "23:59", startedMs: Date.now(),
+      createdAt: serverTimestamp(), createdBy: S.user.uid
+    });
+    $("goLiveForm").reset(); toast("🔴 Aap LIVE ho gaye! Students ko dikh raha hai.");
+  } catch (e) { toast("Go Live nahi hua: " + (e.code || e.message)); }
+  finally { b.disabled = false; b.textContent = "🔴 GO LIVE NOW"; }
+}
+async function endLive(id){
+  const c = S.content.find((x) => x.id === id); if (!c || !confirm("Live khatam karni hai? Ye recording ban kar Recorded Lectures mein chali jayegi.")) return;
+  const mins = Math.max(1, Math.round((Date.now() - (c.startedMs || Date.now())) / 60000));
+  const duration = mins >= 60 ? `${Math.floor(mins/60)}h ${mins%60}m` : `${mins}m`;
+  try {
+    await updateDoc(doc(db,"content",id), { type: "recorded", liveState: "ended", duration, date: todayISO(), endedMs: Date.now() });
+    toast("Live khatam. Recording ab Recorded Lectures mein hai.");
+  } catch (e) { toast("Fail: " + (e.code || e.message)); }
+}
+
+/* ---------- Payments / Students ---------- */
+function fillPayments(){
+  const el = $("payList"); if (!el) return;
+  const list = [...S.pending].sort((a,b) => (a.createdAt?.toMillis?.() || 0) - (b.createdAt?.toMillis?.() || 0));
+  el.innerHTML = `<div class="panel"><h3>Pending Payments</h3>${list.length ? `<div class="tbl"><table><tr><th>Student</th><th>Class</th><th>Amount</th><th>UTR / Txn</th><th></th></tr>${list.map((p)=>`<tr>
+    <td><b>${esc(p.name||"-")}</b><br><span class="muted">${esc(p.email||"")}</span></td><td>${esc(p.cls)}</td><td>${rupees(CONFIG.batches[p.cls]?.price||0)}</td><td>${esc(p.txnId||"-")}<br><span class="muted">${esc(p.method||"")}</span></td>
+    <td style="white-space:nowrap"><button class="btn ok sm" data-act="approve" data-id="${esc(p.id)}">Approve</button> <button class="btn danger sm" data-act="reject" data-id="${esc(p.id)}">Reject</button></td></tr>`).join("")}</table></div>` : `<div class="muted">Koi pending payment nahi.</div>`}
+    <p class="muted" style="margin-top:12px">Approve karne se pehle apne bank / UPI app mein UTR aur amount check kar lein.</p></div>`;
+}
+async function setPurchase(id, status){
+  try { await updateDoc(doc(db,"purchases",id), { status, ...(status === "approved" ? { approvedAt: serverTimestamp() } : {}) }); toast(status === "approved" ? "Approved ✓" : "Rejected"); }
+  catch (e) { toast("Fail: " + (e.code || e.message)); }
+}
+async function fillStudents(){
+  try {
+    const [us, ps] = await Promise.all([getDocs(collection(db,"users")), getDocs(collection(db,"purchases"))]);
+    const pm = {}; ps.forEach((d) => { pm[d.id] = d.data(); });
+    const rows = us.docs.map((d) => ({ uid: d.id, ...d.data() })).sort((a,b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
+    $("stuList").innerHTML = rows.length ? `<table><tr><th>Name</th><th>Contact</th><th>Class</th><th>Batch</th><th></th></tr>${rows.map((u) => {
+      const p = pm[`${u.uid}_${u.studentClass}`], ok = p?.status === "approved";
+      return `<tr><td><b>${esc(u.name)}</b><br><span class="muted">${esc(u.email||"")}</span></td><td>${esc(u.phone||"-")}</td><td>${esc(u.studentClass)} • ${esc(u.board)}</td>
+        <td>${ok ? `<span class="badge ok">Unlocked</span>` : p ? `<span class="badge warn">${esc(p.status)}</span>` : `<span class="badge grey">No</span>`}</td>
+        <td>${ok ? `<button class="btn danger sm" data-act="revoke" data-uid="${esc(u.uid)}" data-cls="${esc(u.studentClass)}">Lock</button>` : `<button class="btn ok sm" data-act="grant" data-uid="${esc(u.uid)}" data-cls="${esc(u.studentClass)}" data-name="${esc(u.name)}" data-email="${esc(u.email||"")}">Unlock</button>`}</td></tr>`;
+    }).join("")}</table>` : `<div class="muted">Abhi koi student nahi.</div>`;
+  } catch (e) { $("stuList").innerHTML = `<div class="muted">Load nahi hua: ${esc(e.code || e.message)}</div>`; }
+}
+async function grant(d){
+  try { await setDoc(doc(db,"purchases",`${d.uid}_${d.cls}`), { uid: d.uid, cls: d.cls, status: "approved", method: "Admin", txnId: "manual", name: d.name, email: d.email, createdAt: serverTimestamp() }); toast("Unlock ho gaya."); fillStudents(); }
+  catch (e) { toast("Fail: " + (e.code || e.message)); }
+}
+async function revoke(d){
+  if (!confirm("Is student ka batch lock karna hai?")) return;
+  try { await deleteDoc(doc(db,"purchases",`${d.uid}_${d.cls}`)); toast("Lock ho gaya."); fillStudents(); }
+  catch (e) { toast("Fail: " + (e.code || e.message)); }
+}
+
+async function saveContent(){
+  const cls = viewClass(), type = $("cType").value, title = $("cTitle").value.trim(), subject = $("cSubject").value;
+  const url = $("cUrl").value.trim();
+  if (!title) return;
+  if (url && !safeUrl(url)) return toast("Sirf http/https link allowed hai.");
+  const data = { type, cls, subject, title, url: safeUrl(url), createdAt: serverTimestamp(), createdBy: S.user.uid };
+  if (type === "live") {
+    data.date = $("cDate").value; data.start = $("cStart").value; data.end = $("cEnd").value; data.repeat = $("cRepeat").value;
+    if (!data.date || !data.start || !data.end) return toast("Date aur time bharein.");
+    if (toMin(data.end) <= toMin(data.start)) return toast("End time start ke baad hona chahiye.");
+  } else if (type === "recorded") { data.duration = $("cDuration").value.trim() || "45m"; data.date = $("cDate2").value || todayISO(); }
+  else { data.note = $("cNote").value.trim(); const nu = $("cNoteUrl").value.trim(); if (nu) { if (!safeUrl(nu)) return toast("Notes link sahi nahi hai."); data.fileUrl = safeUrl(nu); data.fileName = "Notes"; } }
+  const btn = $("cBtn"); btn.disabled = true;
+  try {
+    await addDoc(collection(db,"content"), data);
+    $("contentForm").reset(); $("cDate").value = todayISO(); $("cDate2").value = todayISO(); $("cType").value = type; syncFormType();
+    toast("Save ho gaya ✓");
+  } catch (e) { toast("Save nahi hua: " + (e.code || e.message)); }
+  finally { btn.disabled = false; }
+}
+async function delContent(id){
+  if (!confirm("Ye delete karna hai?")) return;
+  try { await deleteDoc(doc(db,"content",id)); toast("Delete ho gaya."); }
+  catch (e) { toast("Fail: " + (e.code || e.message)); }
+}
+
+/* =====================================================================
+   EVENTS
+   ===================================================================== */
+const ACT = {
+  authTab: (d) => authTab(d.mode),
+  forgot, theme: () => { const dk = !document.body.classList.contains("dark"); localStorage.setItem("kic_theme", dk ? "dark" : "light"); applyTheme(dk); },
+  account: openAccount, closeModal, ovClose: () => {},
+  logout: async () => { closeModal(); await signOut(auth); },
+  tab: (d) => switchTab(d.tab),
+  openBatch: (d) => { if (S.isAdmin) { S.adminCls = d.cls; $("adminCls").value = d.cls; subscribeContent(); } switchTab("live"); renderAll(); },
+  buy: (d) => openBuy(d.cls),
+  subject: (d) => { S.subject = d.s; fillChapters(); },
+  play: (d) => { const c = S.content.find((x) => x.id === d.id); if (c) playMedia(c.title, c.url, c.fileUrl, c.type === "live" && liveStatus(c) === "LIVE"); },
+  chVideo: (d) => { const c = findChapter(d.id); if (c) playMedia(c.title, c.url, c.videoFileUrl, false); },
+  notes: (d) => openNotes(d.id), saveNote: (d) => saveNote(d.id), done: (d) => toggleDone(d.id),
+  saveProfile, adminSub: (d) => { S.adminSub = d.k; renderAdmin(); },
+  approve: (d) => setPurchase(d.id, "approved"), reject: (d) => setPurchase(d.id, "rejected"),
+  grant, revoke, delContent: (d) => delContent(d.id), endLive: (d) => endLive(d.id)
+};
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("[data-act]"); if (!t) return;
+  if (t.dataset.act === "ovClose") { if (e.target === t) closeModal(); return; }
+  ACT[t.dataset.act]?.(t.dataset);
+});
+document.addEventListener("submit", (e) => {
+  if (e.target.id === "contentForm") { e.preventDefault(); saveContent(); }
+  if (e.target.id === "upiForm") { e.preventDefault(); submitUpi(); }
+  if (e.target.id === "goLiveForm") { e.preventDefault(); goLive(); }
+});
+document.addEventListener("change", (e) => {
+  if (e.target.id === "cType") syncFormType();
+  if (e.target.id === "adminCls") { S.adminCls = e.target.value; S.subject = subjectsFor(S.adminCls)[0]; subscribeContent(); renderAll(); }
+});
+setInterval(() => { if (S.tab === "live") fillLive(); fillBanner(); }, 60000);
+</script>
+</body>
+</html>
